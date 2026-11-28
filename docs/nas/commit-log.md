@@ -1,6 +1,6 @@
 # NAS 分支完整提交记录（自动生成）
 
-官方基线：`v1.37.10` (`a2b485238f1dec58e82e339ce0b0f5eb2fbc169c`)。历史覆盖至生成时的 HEAD：`8a8eb2fb220e009c9aa7af0c4cfbce69df56e4b5`。
+官方基线：`v1.37.10` (`a2b485238f1dec58e82e339ce0b0f5eb2fbc169c`)。历史覆盖至生成时的 HEAD：`2d6ee95b606304e0796b3ed1fc79107ff0df9154`。
 
 功能说明和回退依赖见 [维护指南](README.md)，完整净差异见 [文件索引](file-index.md)。不要手动编辑本文件。
 
@@ -10,8 +10,65 @@
 
 | 状态 | 文件 | 原路径 |
 | --- | --- | --- |
+| M | [CHANGELOG.md](../../CHANGELOG.md) | — |
 | M | [docs/nas/README.md](../../docs/nas/README.md) | — |
+| M | [docs/nas/upstream-sync-policy.md](../../docs/nas/upstream-sync-policy.md) | — |
+| M | [package.json](../../package.json) | — |
+| M | [public/api-docs.html](../../public/api-docs.html) | — |
+| M | [server/modules/agent/agent.routes.ts](../../server/modules/agent/agent.routes.ts) | — |
+| M | [server/modules/agent/tests/agent.routes.test.ts](../../server/modules/agent/tests/agent.routes.test.ts) | — |
+| M | [server/modules/database/migrations.ts](../../server/modules/database/migrations.ts) | — |
+| M | [server/modules/database/repositories/sessions.db.ts](../../server/modules/database/repositories/sessions.db.ts) | — |
+| M | [server/modules/database/schema.ts](../../server/modules/database/schema.ts) | — |
+| M | [server/modules/database/tests/sessions.db.integration.test.ts](../../server/modules/database/tests/sessions.db.integration.test.ts) | — |
+| M | [server/modules/plugins/plugin-registry.service.ts](../../server/modules/plugins/plugin-registry.service.ts) | — |
+| A | [server/modules/plugins/tests/plugin-tool-renderers-manifest.test.ts](../../server/modules/plugins/tests/plugin-tool-renderers-manifest.test.ts) | — |
+| M | [server/modules/providers/list/claude/claude-runtime.provider.ts](../../server/modules/providers/list/claude/claude-runtime.provider.ts) | — |
+| M | [server/modules/providers/provider.routes.ts](../../server/modules/providers/provider.routes.ts) | — |
+| M | [server/modules/providers/services/provider-models.service.ts](../../server/modules/providers/services/provider-models.service.ts) | — |
+| M | [server/modules/providers/services/sessions.service.ts](../../server/modules/providers/services/sessions.service.ts) | — |
+| A | [server/modules/providers/tests/claude-permission-mode.test.ts](../../server/modules/providers/tests/claude-permission-mode.test.ts) | — |
+| M | [server/modules/providers/tests/provider-models.service.test.ts](../../server/modules/providers/tests/provider-models.service.test.ts) | — |
+| M | [server/modules/providers/tests/provider-token-usage.service.test.ts](../../server/modules/providers/tests/provider-token-usage.service.test.ts) | — |
+| M | [server/modules/providers/tests/provider.routes.test.ts](../../server/modules/providers/tests/provider.routes.test.ts) | — |
+| M | [server/modules/websocket/services/chat-websocket.service.ts](../../server/modules/websocket/services/chat-websocket.service.ts) | — |
+| M | [src/index.css](../../src/index.css) | — |
+| M | [src/modules/chat/ChatInterface.tsx](../../src/modules/chat/ChatInterface.tsx) | — |
 | M | [src/modules/chat/composer/ChatComposer.tsx](../../src/modules/chat/composer/ChatComposer.tsx) | — |
+| M | [src/modules/chat/composer/CommandMenu.tsx](../../src/modules/chat/composer/CommandMenu.tsx) | — |
+| M | [src/modules/chat/hooks/useChatComposerState.ts](../../src/modules/chat/hooks/useChatComposerState.ts) | — |
+| M | [src/modules/chat/hooks/useChatProviderState.ts](../../src/modules/chat/hooks/useChatProviderState.ts) | — |
+| M | [src/modules/chat/modals/CommandResultModal.tsx](../../src/modules/chat/modals/CommandResultModal.tsx) | — |
+| M | [src/modules/chat/tests/composerNewChatSingleSession.test.ts](../../src/modules/chat/tests/composerNewChatSingleSession.test.ts) | — |
+| A | [src/modules/chat/tests/composerProjectSelection.test.ts](../../src/modules/chat/tests/composerProjectSelection.test.ts) | — |
+| M | [src/modules/chat/tests/contextUsageDisplay.test.tsx](../../src/modules/chat/tests/contextUsageDisplay.test.tsx) | — |
+| M | [src/modules/chat/tools/ToolRenderer.tsx](../../src/modules/chat/tools/ToolRenderer.tsx) | — |
+| M | [src/modules/chat/transcript/ChatMessagesPane.tsx](../../src/modules/chat/transcript/ChatMessagesPane.tsx) | — |
+| M | [src/modules/i18n/locales/en/chat.json](../../src/modules/i18n/locales/en/chat.json) | — |
+| M | [src/modules/i18n/locales/en/codeEditor.json](../../src/modules/i18n/locales/en/codeEditor.json) | — |
+| M | [src/modules/i18n/locales/en/common.json](../../src/modules/i18n/locales/en/common.json) | — |
+| M | [src/modules/i18n/locales/en/settings.json](../../src/modules/i18n/locales/en/settings.json) | — |
+| M | [src/modules/i18n/locales/en/sidebar.json](../../src/modules/i18n/locales/en/sidebar.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/auth.json](../../src/modules/i18n/locales/zh-CN/auth.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/chat.json](../../src/modules/i18n/locales/zh-CN/chat.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/codeEditor.json](../../src/modules/i18n/locales/zh-CN/codeEditor.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/common.json](../../src/modules/i18n/locales/zh-CN/common.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/settings.json](../../src/modules/i18n/locales/zh-CN/settings.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/sidebar.json](../../src/modules/i18n/locales/zh-CN/sidebar.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/tasks.json](../../src/modules/i18n/locales/zh-CN/tasks.json) | — |
+| M | [src/modules/plugins/context/PluginsContext.tsx](../../src/modules/plugins/context/PluginsContext.tsx) | — |
+| M | [src/modules/plugins/index.ts](../../src/modules/plugins/index.ts) | — |
+| A | [src/modules/plugins/tests/pluginToolRendererLifecycle.test.tsx](../../src/modules/plugins/tests/pluginToolRendererLifecycle.test.tsx) | — |
+| A | [src/modules/plugins/tests/toolRendererModuleCache.test.ts](../../src/modules/plugins/tests/toolRendererModuleCache.test.ts) | — |
+| A | [src/modules/plugins/tests/toolRenderers.test.tsx](../../src/modules/plugins/tests/toolRenderers.test.tsx) | — |
+| A | [src/modules/plugins/tool-renderers/PluginToolRenderer.tsx](../../src/modules/plugins/tool-renderers/PluginToolRenderer.tsx) | — |
+| A | [src/modules/plugins/tool-renderers/loadToolRendererModule.ts](../../src/modules/plugins/tool-renderers/loadToolRendererModule.ts) | — |
+| A | [src/modules/plugins/tool-renderers/matchToolRenderer.ts](../../src/modules/plugins/tool-renderers/matchToolRenderer.ts) | — |
+| M | [src/modules/sidebar/SessionPinButton.tsx](../../src/modules/sidebar/SessionPinButton.tsx) | — |
+| M | [src/modules/sidebar/SidebarContent.tsx](../../src/modules/sidebar/SidebarContent.tsx) | — |
+| M | [src/modules/sidebar/tests/sessionPins.test.tsx](../../src/modules/sidebar/tests/sessionPins.test.tsx) | — |
+| M | [src/shared/api.ts](../../src/shared/api.ts) | — |
+| M | [src/shared/types.ts](../../src/shared/types.ts) | — |
 
 ## NAS 主线提交
 
@@ -2705,6 +2762,16 @@
   - `src/modules/chat/hooks/useSessionStore.ts`
   - `src/modules/chat/utils/sessionMessageReconciliation.ts`
   - `src/shared/types.ts`
+
+### 2d6ee95b · 2026-11-26 · fix: align the activity indicator with the chat composer
+
+- 完整提交：`2d6ee95b606304e0796b3ed1fc79107ff0df9154`
+- 相对第一父提交涉及文件：
+
+  - `docs/nas/README.md`
+  - `docs/nas/commit-log.md`
+  - `docs/nas/file-index.md`
+  - `src/modules/chat/composer/ChatComposer.tsx`
 
 ## 从 PR / 其他分支合入的提交
 

@@ -140,6 +140,9 @@ CREATE TABLE IF NOT EXISTS sessions (
     effort TEXT,
     -- Explicit per-app-session Codex Fast intent; old/new sessions default off.
     codex_fast INTEGER NOT NULL DEFAULT 0,
+    -- Permission mode this session runs with, recorded the same way so it
+    -- follows the session to every browser instead of living in one.
+    permission_mode TEXT,
     -- The app session this one was branched from, NULL for sessions created
     -- normally. Informational only: a fork is a fully independent provider
     -- session, and deleting the source does not affect it.

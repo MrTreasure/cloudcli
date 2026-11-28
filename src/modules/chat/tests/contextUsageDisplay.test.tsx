@@ -50,6 +50,7 @@ test('Codex details mark the real automatic compaction threshold on the usage ba
     activeProvider="codex"
     activeProviderModel="gpt-6.1-sol"
     currentSessionId="session"
+    savesPickOnSession={() => true}
     onSelectProviderModel={async () => ({ scope: 'session', model: 'gpt-6.1-sol' })}
   />);
   expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('50');

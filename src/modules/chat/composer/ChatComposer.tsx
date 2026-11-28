@@ -318,11 +318,13 @@ export default function ChatComposer({
     isLoading && !hasAnyInput && !isRecording && !isTranscribing ? t('input.stop') : t('input.send');
 
   return (
-    <div className="chat-composer-shell relative flex-shrink-0 px-[var(--composer-gutter)] pb-2 pt-0 [--composer-gutter:0.5rem] sm:pb-4 sm:[--composer-gutter:1rem] md:pb-6">
+    <div className="chat-composer-shell relative flex-shrink-0 px-2 pb-2 pt-0 sm:px-4 sm:pb-4 md:pb-6">
       {!hasPendingPermissions && (
-        <div className="pointer-events-none absolute inset-x-[var(--composer-gutter)] bottom-full z-10 translate-y-px">
-          {/* Measure the chat width inside the same gutters as the composer. */}
-          <div className="mx-auto chat-content-width">
+        // The outer box is inset by the shell's horizontal padding so it matches the
+        // shell's content box. The input below takes its percentage width from that
+        // content box, so the tabs line up with the input's edges at every pane width.
+        <div className="pointer-events-none absolute inset-x-2 bottom-full z-10 translate-y-px bg-transparent sm:inset-x-4">
+          <div className="chat-content-width mx-auto">
             <ActivityIndicator activity={activity} onAbort={onAbortSession} isInputFocused={isInputFocused} />
           </div>
         </div>
