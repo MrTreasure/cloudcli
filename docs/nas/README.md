@@ -7,6 +7,7 @@
 - 会话选择（#1850）：按会话保存权限模式，旧会话无该字段时继续读取原先的浏览器设置。同一项目、同一提供方的新会话可继承最近记录；仍以会话选择和新会话中手动选择为准，项目继承的模型必须仍在可选目录。保留 `codex_fast` 独立存储、主动隐藏的模型系列、主机自定义模型及仅自定义模式。发送和排队沿用一次捕获的选项，避免上传期间改变当次选择；保留 Codex 图片上下文入口。涉及 `server/modules/database/`、`server/modules/providers/`、`server/modules/websocket/`、`src/modules/chat/`、`src/shared/api.ts`。
 - Agent API（#1863）沿用 API key 鉴权和既有默认权限，新增单次运行权限选项、能力与运行状态查询。插件（#1862）增加各插件对自有工具消息的展示扩展，C137 智能体面板未迁移到这套接口。搜索结果可置顶（#1865），简体中文补齐（#1875），重叠键合并时保留 C137 文案。涉及 `server/modules/{agent,plugins}/`、`src/modules/{plugins,sidebar,i18n}/`。
 - 验证：pnpm 冻结安装、类型检查、lint、前后端构建通过；前端全量 1,382 项通过，后端低并发全量 1,285 项通过、1 项因无项目内 Codex CLI 跳过。首轮并发运行时编辑续跑用例偶发失败，单独复测 8 项通过。以 NAS 在线备份的副本重复执行迁移，保留会话、置顶、Fast、模型目录、偏好、草稿和排队记录；完整性、外键检查通过。通过本机 Codex 0.166.0 协议定义 核对 Fast、steer 与 Todo 字段。未执行浏览器自动化或调用真实模型。
+- 按老大要求精简单测：`src/modules/plugins/tests/pluginToolRendererLifecycle.test.tsx` 合并项目切换和路径回退用例；`server/modules/websocket/tests/chat-edit-send.test.ts` 等待消息处理完成，替换固定 30 ms 延时。仅复跑受影响的 12 项，均通过；未改运行代码。
 - NAS 运行实例未变更；发布需单独指令，同时更新前端和后端，重启前检查活动任务。升级前在线数据库备份和网页入口存于私有 `cloudcli/operations/upgrade-v1.37.11/before/`。源码回退参考上述标签；已发布时恢复配套前后端产物，新版本写入的会话数据不能通过恢复旧数据库覆盖。Mac/Windows 在同步源码后执行 `pnpm install --frozen-lockfile`、构建和本机重启，各自保留数据、凭据与默认同源配置。
 
 ## 2026-11-26 官方 v1.37.10 升级

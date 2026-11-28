@@ -1,6 +1,6 @@
 # NAS 分支完整提交记录（自动生成）
 
-官方基线：`v1.37.11` (`de4c768b04a162aa81667086e5599cab5713699a`)。历史覆盖至生成时的 HEAD：`9a9697df35a3da19d8c96eba27f1539c431a59c3`。
+官方基线：`v1.37.11` (`de4c768b04a162aa81667086e5599cab5713699a`)。历史覆盖至生成时的 HEAD：`bf29cc0d32971bf211396f8d556801429b9ac5ca`。
 
 功能说明和回退依赖见 [维护指南](README.md)，完整净差异见 [文件索引](file-index.md)。不要手动编辑本文件。
 
@@ -10,7 +10,9 @@
 
 | 状态 | 文件 | 原路径 |
 | --- | --- | --- |
-| M | [docs/nas/upstream-base.txt](../../docs/nas/upstream-base.txt) | — |
+| M | [docs/nas/README.md](../../docs/nas/README.md) | — |
+| M | [server/modules/websocket/tests/chat-edit-send.test.ts](../../server/modules/websocket/tests/chat-edit-send.test.ts) | — |
+| M | [src/modules/plugins/tests/pluginToolRendererLifecycle.test.tsx](../../src/modules/plugins/tests/pluginToolRendererLifecycle.test.tsx) | — |
 
 ## NAS 主线提交
 
@@ -3120,6 +3122,15 @@
   - `tsconfig.json`
   - `vite.config.js`
   - `vitest.setup.ts`
+
+### bf29cc0d · 2026-11-29 · docs: record verified v1.37.11 upstream baseline
+
+- 完整提交：`bf29cc0d32971bf211396f8d556801429b9ac5ca`
+- 相对第一父提交涉及文件：
+
+  - `docs/nas/commit-log.md`
+  - `docs/nas/file-index.md`
+  - `docs/nas/upstream-base.txt`
 
 ## 从 PR / 其他分支合入的提交
 

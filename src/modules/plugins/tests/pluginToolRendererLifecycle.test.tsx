@@ -9,13 +9,12 @@ import type * as LoaderModule from '@/modules/plugins/tool-renderers/loadToolRen
 import PluginToolRenderer from '@/modules/plugins/tool-renderers/PluginToolRenderer';
 
 const renderTool = vi.fn();
-let moduleLoads = 0;
 
 vi.mock('@/shared/context/ThemeContext', () => ({ useTheme: () => ({ isDarkMode: false }) }));
 vi.mock('@/shared/api', () => ({
   api: {
     plugins: {
-      asset: vi.fn(async () => { moduleLoads += 1; return { ok: false, status: 500 }; }),
+      asset: vi.fn(),
       rpc: vi.fn(),
     },
   },
@@ -35,7 +34,6 @@ const project = (id: string): Project => ({ projectId: id, displayName: id, full
 
 beforeEach(() => {
   renderTool.mockReset();
-  moduleLoads = 0;
 });
 
 
@@ -61,7 +59,7 @@ test('a renderer whose update throws is released and the host rendering returns'
   assert.equal(destroy.mock.calls.length, 1);
 });
 
-test('changing the selected project pushes an update to the renderer', async () => {
+test('project changes and fallback paths reach the active renderer', async () => {
   const update = vi.fn();
   renderTool.mockImplementation(() => ({ update }));
   const view = (p: Project) => (
@@ -70,12 +68,16 @@ test('changing the selected project pushes an update to the renderer', async () 
     </MemoryRouter>
   );
   const { rerender } = render(view(project('a')));
-  await waitFor(() => assert.equal(renderTool.mock.calls.length, 1));
-  await waitFor(() => assert.equal(screen.queryByText('host') === null, true, 'host row still shown'));
-  const before = update.mock.calls.length;
-  await act(async () => { rerender(view(project('b'))); });
-  await waitFor(() => assert.ok(update.mock.calls.length > before));
-  assert.equal(update.mock.calls.at(-1)?.[0].project.name, 'b');
+  await waitFor(() => assert.equal(update.mock.lastCall?.[0].project.name, 'a'));
+  rerender(view(project('b')));
+  await waitFor(() => assert.equal(update.mock.lastCall?.[0].project.name, 'b'));
+
+  // Only the fallback path changes; the project id and empty fullPath stay constant.
+  for (const path of ['/fallback-a', '/fallback-b']) {
+    rerender(view({ ...project('b'), fullPath: '', path }));
+    await waitFor(() => assert.equal(update.mock.lastCall?.[0].project.path, path));
+  }
+  assert.equal(renderTool.mock.calls.length, 1);
 });
 
 test('a replaced renderer gets its own node, so a late one cannot touch the new output', async () => {
@@ -133,22 +135,4 @@ test('a stale renderer destroying its own node leaves the replacement intact', a
   await waitFor(() => assert.equal(screen.queryByText('fresh') === null, false, 'replacement not shown'));
   assert.match(container.textContent ?? '', /fresh/);
   assert.equal(nodes[0].isConnected, false);
-});
-
-test('a project path change with an empty fullPath still updates the renderer', async () => {
-  const update = vi.fn();
-  renderTool.mockImplementation(() => ({ update }));
-  const view = (path: string) => (
-    <MemoryRouter>
-      <PluginToolRenderer plugin={plugin} toolName="mcp__p__x" toolInput={{}} status="completed"
-        selectedProject={{ projectId: 'same', displayName: 'same', fullPath: '', path }} fallback={<span>host</span>} />
-    </MemoryRouter>
-  );
-  const { rerender } = render(view('/a'));
-  await waitFor(() => assert.equal(renderTool.mock.calls.length, 1));
-  await waitFor(() => assert.equal(screen.queryByText('host') === null, true, 'host row still shown'));
-  const before = update.mock.calls.length;
-  await act(async () => { rerender(view('/b')); });
-  await waitFor(() => assert.ok(update.mock.calls.length > before, 'update not called'));
-  assert.equal(update.mock.calls.at(-1)?.[0].project.path, '/b');
 });
