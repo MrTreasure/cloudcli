@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-import { render } from '@testing-library/react';
+import { act, render } from '@testing-library/react';
 import { test, vi } from 'vitest';
 
 import '@/modules/i18n';
@@ -17,11 +17,13 @@ import type { Project, ProjectSession, ServerEvent } from '@/shared/types';
 
 const harness = vi.hoisted(() => ({
   sessionId: 'session-a',
+  schedule: vi.fn(async (_message: { content: string; options: { model: string } }) => true),
+  onSchedule: undefined as ((date: Date) => Promise<void>) | undefined,
   // The websocket context's own function; ChatInterface must pass this one on, not a stand-in.
   subscribe: (_listener: (event: ServerEvent) => void) => () => {},
   useScheduledMessages: vi.fn((_sessionId: string | null, _subscribe?: unknown) => ({
     scheduledMessages: [],
-    schedule: async () => null,
+    schedule: harness.schedule,
     cancel: async () => false,
   })),
 }));
@@ -58,11 +60,19 @@ vi.mock('@/modules/chat/hooks/useChatSessionState', () => ({
 }));
 vi.mock('@/modules/chat/hooks/useChatRealtimeHandlers', () => ({ useChatRealtimeHandlers: () => {} }));
 vi.mock('@/modules/chat/hooks/useChatComposerState', () => ({
-  useChatComposerState: () => ({ input: '', setInput: () => {}, textareaRef: { current: null } }),
+  useChatComposerState: () => ({ input: 'for the routed chat', setInput: () => {}, textareaRef: { current: null },
+    submitDraftAction: (action: (text: string) => Promise<boolean>) => action('for the routed chat'),
+    buildSendOptions: () => ({ model: 'selected-model' }),
+  }),
 }));
 vi.mock('@/modules/chat/hooks/useSessionStore', () => ({ useSessionStore: () => ({}) }));
 vi.mock('@/modules/chat/transcript/ChatMessagesPane', () => ({ default: () => null }));
-vi.mock('@/modules/chat/composer/ChatComposer', () => ({ default: () => null }));
+vi.mock('@/modules/chat/composer/ChatComposer', () => ({
+  default: ({ onScheduleMessage }: { onScheduleMessage: (date: Date) => Promise<void> }) => {
+    harness.onSchedule = onScheduleMessage;
+    return null;
+  },
+}));
 vi.mock('@/modules/chat/modals/CommandResultModal', () => ({ default: () => null }));
 
 const { default: ChatInterface } = await import('@/modules/chat/ChatInterface');
@@ -91,4 +101,20 @@ test('ChatInterface gives useScheduledMessages the websocket subscribe, so the b
       'useScheduledMessages must get the websocket context\'s subscribe, or scheduled_messages_changed is never heard',
     );
   }
+});
+
+
+test('scheduling during a route switch cannot use the previous chat', async () => {
+  harness.schedule.mockClear();
+  const { rerender } = render(<ChatInterface isActive selectedProject={project}
+    selectedSession={session} routeSessionId="session-b" ws={null} sendMessage={() => {}} />);
+  assert.equal(harness.useScheduledMessages.mock.calls.at(-1)?.[0], null);
+  await act(async () => { await harness.onSchedule!(new Date('2030-01-01')); });
+  assert.equal(harness.schedule.mock.calls.length, 0);
+  rerender(<ChatInterface isActive selectedProject={project}
+    selectedSession={{ ...session, id: 'session-b' }} routeSessionId="session-b" ws={null} sendMessage={() => {}} />);
+  await act(async () => { await harness.onSchedule!(new Date('2030-01-01')); });
+  assert.equal(harness.schedule.mock.calls.length, 1);
+  assert.equal(harness.schedule.mock.calls[0][0].options.model, 'selected-model');
+  assert.equal(harness.useScheduledMessages.mock.calls.at(-1)?.[0], 'session-b');
 });

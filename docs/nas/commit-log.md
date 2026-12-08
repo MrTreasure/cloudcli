@@ -1,6 +1,6 @@
 # NAS 分支完整提交记录（自动生成）
 
-官方基线：`v1.37.11` (`de4c768b04a162aa81667086e5599cab5713699a`)。历史覆盖至生成时的 HEAD：`bf29cc0d32971bf211396f8d556801429b9ac5ca`。
+官方基线：`v1.37.11` (`de4c768b04a162aa81667086e5599cab5713699a`)。历史覆盖至生成时的 HEAD：`fe3e134b8892364436c02b04d8d3e31dd0e7f29c`。
 
 功能说明和回退依赖见 [维护指南](README.md)，完整净差异见 [文件索引](file-index.md)。不要手动编辑本文件。
 
@@ -10,9 +10,90 @@
 
 | 状态 | 文件 | 原路径 |
 | --- | --- | --- |
-| M | [docs/nas/README.md](../../docs/nas/README.md) | — |
-| M | [server/modules/websocket/tests/chat-edit-send.test.ts](../../server/modules/websocket/tests/chat-edit-send.test.ts) | — |
-| M | [src/modules/plugins/tests/pluginToolRendererLifecycle.test.tsx](../../src/modules/plugins/tests/pluginToolRendererLifecycle.test.tsx) | — |
+| M | [.oxlintrc.json](../../.oxlintrc.json) | — |
+| M | [CHANGELOG.md](../../CHANGELOG.md) | — |
+| M | [README.md](../../README.md) | — |
+| M | [docs/README.de.md](../../docs/README.de.md) | — |
+| M | [docs/README.id.md](../../docs/README.id.md) | — |
+| M | [docs/README.ja.md](../../docs/README.ja.md) | — |
+| M | [docs/README.ko.md](../../docs/README.ko.md) | — |
+| M | [docs/README.ru.md](../../docs/README.ru.md) | — |
+| M | [docs/README.tr.md](../../docs/README.tr.md) | — |
+| M | [docs/README.zh-CN.md](../../docs/README.zh-CN.md) | — |
+| M | [docs/README.zh-TW.md](../../docs/README.zh-TW.md) | — |
+| M | [package.json](../../package.json) | — |
+| M | [server/modules/providers/list/opencode/opencode-models.provider.ts](../../server/modules/providers/list/opencode/opencode-models.provider.ts) | — |
+| M | [server/modules/providers/tests/opencode-models.test.ts](../../server/modules/providers/tests/opencode-models.test.ts) | — |
+| M | [server/modules/websocket/README.md](../../server/modules/websocket/README.md) | — |
+| M | [server/modules/websocket/services/shell-websocket.service.ts](../../server/modules/websocket/services/shell-websocket.service.ts) | — |
+| M | [server/modules/websocket/tests/shell-websocket.service.test.ts](../../server/modules/websocket/tests/shell-websocket.service.test.ts) | — |
+| M | [src/index.css](../../src/index.css) | — |
+| M | [src/modules/chat/ChatInterface.tsx](../../src/modules/chat/ChatInterface.tsx) | — |
+| M | [src/modules/chat/export/buildTranscriptHtml.tsx](../../src/modules/chat/export/buildTranscriptHtml.tsx) | — |
+| M | [src/modules/chat/hooks/useChatComposerState.ts](../../src/modules/chat/hooks/useChatComposerState.ts) | — |
+| M | [src/modules/chat/hooks/useChatRealtimeHandlers.ts](../../src/modules/chat/hooks/useChatRealtimeHandlers.ts) | — |
+| M | [src/modules/chat/tests/chatInterfaceScheduledMessagesSubscribe.test.tsx](../../src/modules/chat/tests/chatInterfaceScheduledMessagesSubscribe.test.tsx) | — |
+| A | [src/modules/chat/tests/composerAsyncDraftOwnership.test.ts](../../src/modules/chat/tests/composerAsyncDraftOwnership.test.ts) | — |
+| A | [src/modules/chat/tests/composerRouteSessionGuard.test.tsx](../../src/modules/chat/tests/composerRouteSessionGuard.test.tsx) | — |
+| A | [src/modules/chat/tests/sessionNameSpeech.test.tsx](../../src/modules/chat/tests/sessionNameSpeech.test.tsx) | — |
+| M | [src/modules/i18n/config.ts](../../src/modules/i18n/config.ts) | — |
+| M | [src/modules/i18n/locales/cs/chat.json](../../src/modules/i18n/locales/cs/chat.json) | — |
+| M | [src/modules/i18n/locales/de/chat.json](../../src/modules/i18n/locales/de/chat.json) | — |
+| M | [src/modules/i18n/locales/en/chat.json](../../src/modules/i18n/locales/en/chat.json) | — |
+| M | [src/modules/i18n/locales/en/settings.json](../../src/modules/i18n/locales/en/settings.json) | — |
+| M | [src/modules/i18n/locales/en/sidebar.json](../../src/modules/i18n/locales/en/sidebar.json) | — |
+| M | [src/modules/i18n/locales/es/chat.json](../../src/modules/i18n/locales/es/chat.json) | — |
+| M | [src/modules/i18n/locales/fr/chat.json](../../src/modules/i18n/locales/fr/chat.json) | — |
+| M | [src/modules/i18n/locales/he/chat.json](../../src/modules/i18n/locales/he/chat.json) | — |
+| M | [src/modules/i18n/locales/id/chat.json](../../src/modules/i18n/locales/id/chat.json) | — |
+| M | [src/modules/i18n/locales/it/chat.json](../../src/modules/i18n/locales/it/chat.json) | — |
+| M | [src/modules/i18n/locales/ja/chat.json](../../src/modules/i18n/locales/ja/chat.json) | — |
+| M | [src/modules/i18n/locales/ko/auth.json](../../src/modules/i18n/locales/ko/auth.json) | — |
+| M | [src/modules/i18n/locales/ko/chat.json](../../src/modules/i18n/locales/ko/chat.json) | — |
+| M | [src/modules/i18n/locales/ko/codeEditor.json](../../src/modules/i18n/locales/ko/codeEditor.json) | — |
+| M | [src/modules/i18n/locales/ko/common.json](../../src/modules/i18n/locales/ko/common.json) | — |
+| A | [src/modules/i18n/locales/ko/git.json](../../src/modules/i18n/locales/ko/git.json) | — |
+| M | [src/modules/i18n/locales/ko/settings.json](../../src/modules/i18n/locales/ko/settings.json) | — |
+| M | [src/modules/i18n/locales/ko/sidebar.json](../../src/modules/i18n/locales/ko/sidebar.json) | — |
+| M | [src/modules/i18n/locales/ko/tasks.json](../../src/modules/i18n/locales/ko/tasks.json) | — |
+| M | [src/modules/i18n/locales/pt-BR/chat.json](../../src/modules/i18n/locales/pt-BR/chat.json) | — |
+| M | [src/modules/i18n/locales/ru/chat.json](../../src/modules/i18n/locales/ru/chat.json) | — |
+| M | [src/modules/i18n/locales/tr/chat.json](../../src/modules/i18n/locales/tr/chat.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/chat.json](../../src/modules/i18n/locales/zh-CN/chat.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/settings.json](../../src/modules/i18n/locales/zh-CN/settings.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/sidebar.json](../../src/modules/i18n/locales/zh-CN/sidebar.json) | — |
+| M | [src/modules/i18n/locales/zh-TW/chat.json](../../src/modules/i18n/locales/zh-TW/chat.json) | — |
+| M | [src/modules/i18n/tests/translationCoverage.test.ts](../../src/modules/i18n/tests/translationCoverage.test.ts) | — |
+| M | [src/modules/plugins/PluginSettingsTab.tsx](../../src/modules/plugins/PluginSettingsTab.tsx) | — |
+| M | [src/modules/plugins/PluginTabContent.tsx](../../src/modules/plugins/PluginTabContent.tsx) | — |
+| M | [src/modules/plugins/tests/pluginGitErrors.test.tsx](../../src/modules/plugins/tests/pluginGitErrors.test.tsx) | — |
+| A | [src/modules/plugins/tests/pluginProjectActions.test.ts](../../src/modules/plugins/tests/pluginProjectActions.test.ts) | — |
+| M | [src/modules/plugins/tests/toolRenderers.test.tsx](../../src/modules/plugins/tests/toolRenderers.test.tsx) | — |
+| M | [src/modules/plugins/tool-renderers/PluginToolRenderer.tsx](../../src/modules/plugins/tool-renderers/PluginToolRenderer.tsx) | — |
+| M | [src/modules/plugins/tool-renderers/loadToolRendererModule.ts](../../src/modules/plugins/tool-renderers/loadToolRendererModule.ts) | — |
+| A | [src/modules/plugins/usePluginProjectActions.ts](../../src/modules/plugins/usePluginProjectActions.ts) | — |
+| M | [src/modules/project-workspace/ProjectMainRegion.tsx](../../src/modules/project-workspace/ProjectMainRegion.tsx) | — |
+| M | [src/modules/project-workspace/WorkspaceMain.tsx](../../src/modules/project-workspace/WorkspaceMain.tsx) | — |
+| M | [src/modules/project-workspace/WorkspaceTabs.tsx](../../src/modules/project-workspace/WorkspaceTabs.tsx) | — |
+| M | [src/modules/project-workspace/context/ProjectsStateContext.tsx](../../src/modules/project-workspace/context/ProjectsStateContext.tsx) | — |
+| M | [src/modules/project-workspace/hooks/useProjectsState.ts](../../src/modules/project-workspace/hooks/useProjectsState.ts) | — |
+| M | [src/modules/project-workspace/index.ts](../../src/modules/project-workspace/index.ts) | — |
+| A | [src/modules/project-workspace/tests/projectsStateDeleteSelection.test.ts](../../src/modules/project-workspace/tests/projectsStateDeleteSelection.test.ts) | — |
+| A | [src/modules/project-workspace/tests/projectsStateSpokenNames.test.ts](../../src/modules/project-workspace/tests/projectsStateSpokenNames.test.ts) | — |
+| M | [src/modules/settings/tabs/NotificationsSettingsTab.tsx](../../src/modules/settings/tabs/NotificationsSettingsTab.tsx) | — |
+| A | [src/modules/settings/tests/notificationSpeechSetting.test.tsx](../../src/modules/settings/tests/notificationSpeechSetting.test.tsx) | — |
+| M | [src/modules/sidebar/SidebarContent.tsx](../../src/modules/sidebar/SidebarContent.tsx) | — |
+| M | [src/modules/sidebar/SidebarProjectSessions.tsx](../../src/modules/sidebar/SidebarProjectSessions.tsx) | — |
+| M | [src/modules/sidebar/SidebarSessionItem.tsx](../../src/modules/sidebar/SidebarSessionItem.tsx) | — |
+| A | [src/modules/sidebar/tests/archiveProjectDisclosure.test.tsx](../../src/modules/sidebar/tests/archiveProjectDisclosure.test.tsx) | — |
+| M | [src/modules/sidebar/tests/projectSessionTreeView.test.tsx](../../src/modules/sidebar/tests/projectSessionTreeView.test.tsx) | — |
+| M | [src/shared/constants.ts](../../src/shared/constants.ts) | — |
+| A | [src/shared/spokenSessionNames.ts](../../src/shared/spokenSessionNames.ts) | — |
+| A | [src/shared/tests/fakeSpeechSynthesis.ts](../../src/shared/tests/fakeSpeechSynthesis.ts) | — |
+| A | [src/shared/tests/spokenSessionNames.test.ts](../../src/shared/tests/spokenSessionNames.test.ts) | — |
+| M | [src/shared/tests/uiPreferences.test.ts](../../src/shared/tests/uiPreferences.test.ts) | — |
+| M | [src/shared/uiPreferences.ts](../../src/shared/uiPreferences.ts) | — |
+| M | [src/shared/utils.ts](../../src/shared/utils.ts) | — |
 
 ## NAS 主线提交
 
@@ -3131,6 +3212,17 @@
   - `docs/nas/commit-log.md`
   - `docs/nas/file-index.md`
   - `docs/nas/upstream-base.txt`
+
+### fe3e134b · 2026-11-29 · test: simplify plugin and websocket regression checks
+
+- 完整提交：`fe3e134b8892364436c02b04d8d3e31dd0e7f29c`
+- 相对第一父提交涉及文件：
+
+  - `docs/nas/README.md`
+  - `docs/nas/commit-log.md`
+  - `docs/nas/file-index.md`
+  - `server/modules/websocket/tests/chat-edit-send.test.ts`
+  - `src/modules/plugins/tests/pluginToolRendererLifecycle.test.tsx`
 
 ## 从 PR / 其他分支合入的提交
 
