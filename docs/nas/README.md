@@ -761,3 +761,12 @@
 - 其他更新：`src/modules/sidebar/` 保留置顶、树状会话并增加归档折叠（#1909）与稳定行高（#1900）；`src/modules/plugins/` 增加上游插件项目/会话归档和删除操作（#1880），沿用签入账户及工作区的已有接口，保留 NAS 分离部署 WebSocket 地址和内置「智能体」面板。`server/modules/websocket/services/shell-websocket.service.ts` 的已断开终端在仍有输出时继续运行，安静 30 分钟才清理（#1912）。接入播报项目和会话名（#1892）、OpenCode Go MiniMax M3.1 Flash（#1883），补齐新增中文标签。各机自定义模型、`CUSTOM_MODELS_ONLY`、插件历史和原生会话不迁移。
 - 验证：前端 192 文件 / 1,454 项通过；后端 1,290 项通过、1 项真实 fork 测试因未安装项目内置 Codex 包而跳过、0 失败。冻结锁安装、类型检查、lint（仍有警告）和前后端构建通过。隔离运行确认健康版本、匿名/登录鉴权、合法 Origin 204 与 600 秒缓存、非法 Origin 无 CORS 响应头、鉴权 API `no-store`；本机 Codex 0.172.0 生成协议确认 Fast、steer、实时计划所需字段。未调用真实模型、未运行浏览器自动化。
 - 生效与回退：升级前 `c137-before-v1.37.12` / `fe3e134b`；私有目录 `appdata/cloudcli/operations/upgrade-v1.37.12/before/` 保留原入口及通过 `quick_check` 的数据库副本。源码、验证与正式发布分开，NAS 仍运行 v1.37.11，另行按 `deploy/README.md` 发布资源及前端并在安全窗口替换后端和重启；不需重装「智能体」或 Android 测试包。未发布时使用升级前源码重建即可回退，无数据库迁移，不恢复备份覆盖现有数据。没有新增服务关系或定时业务任务；Mac/Windows 需同步源码、安装锁定依赖、构建并重启本机实例。
+
+## 2026-12-11 官方 v1.37.13 升级与 C137 兼容
+
+- 来源：官方 tag `v1.37.13` / `5223ff3b33912658a9a379082f6acdcdef07b33e`。按老大确认在 `upgrade/cloudcli-v1.37.13` 正常合并，保留上一个官方基线 `v1.37.12` / `1f4bac9aa6656107159a832ec5bb040de0e58ab3`。CoAgent 未安装。
+- 引用回复（#1966）：从选中文本创建当前会话或新会话的草稿，可返回引用来源。`src/modules/chat/{ChatInterface.tsx,transcript/}` 同时保留 Fast、草稿、立即插入、排队、用户头像及工作区文件跳转。引用动作本身不发送。保留既有简繁中文并补齐 Bedrock 模型库文案。
+- 模型目录（#1930）：`server/modules/providers/list/codex/{codex-auth,codex-models}.provider.ts` 按本机选择的 provider 决定数据来源。明确配置 Bedrock 时读取其模型列表，其他 provider 保留配置网关的模型发现、推理档位、去重与缓存。Bedrock 探测沿用实际运行 Codex 的宿主 CLI。`services/provider-models.service.ts` 兼容原自定义目录、`CUSTOM_MODELS_ONLY` 和隐藏系列设置，刷新目录后仍应用选择器过滤。AWS 凭据提供器按官方锁定版本 `3.972.100` 加入 pnpm 锁；继续使用 pnpm 12.3.4、TypeScript 7.0.2。
+- 会话与版本：保留 Claude 编辑首条消息后切换记录（#1956）、AskUserQuestion 实时答案（#1947）、MCP 包装结果文本（#1938）及版本后缀比较（#1927）。`src/shared/hooks/useVersionCheck.ts` 保留 NAS 后端版本查询、低频轮询和前后端版本判断；保留 C137 的 SSE、WebSocket、会话管理及同源/分离部署约定。Claude 编辑首条消息沿用现有数据库结构中的会话替换能力，无新增数据库迁移。
+- 验证：冻结锁文件安装、类型检查、lint、前后端构建和 `git diff --check` 均通过；前端 200 个文件、1,543 项通过，后端 1,360 项通过、1 项既有集成测试跳过。本机 Codex CLI 0.172.0 生成的协议核对了 Fast `serviceTier`、原生计划事件和 `turn/steer.expectedTurnId`，功能回归使用模拟会话、网关和 Bedrock，不调用真实模型、不做浏览器自动化。
+- 生效与回退：发布前 NAS 仍使用 `v1.37.12`，升级前 C137 参考 `c137-before-v1.37.13` / `14cf14ca`。需要另行按 `deploy/README.md` 发布静态资源和网页入口，并在空闲窗口切换、重启后端。需要回退时恢复上版构建产物；不要用旧数据库覆盖现有会话。Mac/Windows 同步源码后按自己的环境执行 `pnpm install --frozen-lockfile`、重新构建和重启。不需安装 CoAgent 或重装 Android 客户端。

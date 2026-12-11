@@ -319,6 +319,14 @@
     "forkFromHere": "從此處分支",
     "answeredBy": "由 {{model}} 回答"
   },
+  "quote": {
+    "reply": "在回覆中引用",
+    "replyInNewSession": "在新工作階段中引用",
+    "copy": "複製",
+    "menuLabel": "所選文字的動作",
+    "goToSource": "前往被引用的訊息",
+    "untitledSource": "先前的工作階段"
+  },
   "composer": {
     "editing": {
       "title": "正在取代先前的訊息",
@@ -401,7 +409,13 @@
     "customModelsOnly": "僅使用我的模型",
     "customModelsOnlyHint": "在所有模型選擇器中隱藏 {{provider}} 的內建模型，並將您的第一個模型設為預設模型。在您新增模型之前，內建模型仍會顯示。",
     "builtInModelsHidden": "開啟「僅使用我的模型」時，這些模型不會出現在模型選擇器中。",
-    "customModelsOnlyFailed": "無法變更此設定。"
+    "customModelsOnlyFailed": "無法變更此設定。",
+    "bedrockSource": "Amazon Bedrock（{{region}}）",
+    "bedrockListedAt": "更新於 {{time}}",
+    "bedrockNotListed": "尚未取得清單",
+    "bedrockRefresh": "重新整理",
+    "bedrockRefreshFailed": "無法重新整理模型清單。",
+    "bedrockModelsHint": "由 Amazon Bedrock 提供，僅供檢視"
   },
   "misc": {
     "contextOccupancy": "上下文佔用：{{percentage}}",

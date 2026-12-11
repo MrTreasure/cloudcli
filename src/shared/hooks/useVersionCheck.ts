@@ -5,13 +5,28 @@ import { APP_VERSION } from '@/shared/constants';
 import { useAdaptivePolling } from '@/shared/hooks/useAdaptivePolling';
 import type { InstallMode, ReleaseInfo } from '@/shared/types';
 
-/** Official stable releases use numeric dotted versions. */
-const compareVersions = (first: string, second: string) => {
-  const left = first.split('.').map(Number);
-  const right = second.split('.').map(Number);
-  for (let index = 0; index < Math.max(left.length, right.length); index++) {
-    const difference = (left[index] || 0) - (right[index] || 0);
-    if (difference !== 0) return difference;
+/**
+ * Compares the numeric `major.minor.patch` cores of two version strings.
+ * A pre-release or build suffix (`1.37.11-coagent.12`, `1.38.0+sha`) is
+ * ignored: a fork build or a local pre-release of the same core is not older
+ * than that release. Parsing the suffix into a part used to turn `11-coagent`
+ * into NaN, read as 0, so every suffixed build looked out of date.
+ * @returns positive if v1 > v2, negative if v1 < v2, 0 if equal
+ */
+export const compareVersions = (v1: string, v2: string) => {
+  const core = (version: string) => version
+    .trim()
+    .replace(/^v/i, '')
+    .split(/[-+]/, 1)[0]
+    .split('.')
+    .map((part) => Number.parseInt(part, 10) || 0);
+  const parts1 = core(v1);
+  const parts2 = core(v2);
+
+  for (let i = 0; i < Math.max(parts1.length, parts2.length); i++) {
+    const p1 = parts1[i] || 0;
+    const p2 = parts2[i] || 0;
+    if (p1 !== p2) return p1 - p2;
   }
   return 0;
 };
@@ -52,7 +67,7 @@ export const useVersionCheck = (owner: string, repo: string) => {
         if (data?.installMode === 'npm' || data?.installMode === 'git') {
           setInstallMode(data.installMode);
         }
-        if (typeof data?.version === 'string' && /^\d+\.\d+\.\d+$/.test(data.version)) {
+        if (typeof data?.version === 'string' && /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(data.version)) {
           setRunningVersion(data.version);
         }
       }

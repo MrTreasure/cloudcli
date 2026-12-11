@@ -200,6 +200,20 @@ test('Codex family hiding changes selection without removing models from existin
   assert.equal((await service.getProviderModels('opencode', true)).OPTIONS.length, 4);
   const customOnly = await service.setCustomModelsOnly('codex', true);
   assert.deepEqual(customOnly.OPTIONS.map(({ value }) => value), ['gpt-5.6-terra']);
+
+  const bedrock = createTestService({
+    predefined: {
+      OPTIONS: [
+        { value: 'us.openai.gpt-5.6-sol', label: 'Old Sol' },
+        { value: 'openai.gpt-6.2-astra', label: 'Astra' },
+      ],
+      DEFAULT: 'us.openai.gpt-5.6-sol',
+      BEDROCK: { region: 'us-east-1', refreshedAt: null },
+    },
+  });
+  const refreshed = await bedrock.service.refreshProviderModels('codex');
+  assert.deepEqual(refreshed.OPTIONS.map(({ value }) => value), ['openai.gpt-6.2-astra']);
+  assert.equal(refreshed.DEFAULT, 'openai.gpt-6.2-astra');
 });
 
 test('the custom-models-only flag is off by default and leaves the merged catalog unchanged', async () => {
@@ -772,4 +786,51 @@ test('manual model ids without declared effort inherit discovered reasoning capa
   assert.equal(option.isDiscovered, true);
   assert.equal(option.recordId, 1);
   assert.deepEqual(option.effort, { values: [{ value: 'low' }, { value: 'ultra' }], default: 'low' });
+});
+
+test('a refresh has an adapter that lists its models from outside list them again, and the merged catalog keeps the Bedrock source', async () => {
+  const catalog = createCatalogStore();
+  catalog.createCustomProviderModel('codex', { id: 'my-model', model: 'My model' });
+  const listed = (refreshedAt: string): ProviderModelsDefinition => ({
+    OPTIONS: [{ value: 'openai.example', label: 'Example' }],
+    DEFAULT: 'openai.example',
+    BEDROCK: { region: 'us-east-1', refreshedAt },
+  });
+  let refreshes = 0;
+  const service = createProviderModelsService({
+    catalog,
+    sessions: createSessionStore(),
+    settings: createSettingsStore(),
+    resolveProvider: () => ({
+      models: {
+        getSupportedModels: async () => listed('2026-12-03T00:00:00.000Z'),
+        refreshSupportedModels: async () => {
+          refreshes += 1;
+          return listed('2026-12-04T00:00:00.000Z');
+        },
+        getCurrentActiveModel: async (): Promise<ProviderCurrentActiveModel> => ({ model: 'openai.example' }),
+      },
+    }),
+  });
+
+  const read = await service.getProviderModels('codex');
+  assert.equal(refreshes, 0);
+  assert.deepEqual(read.BEDROCK, { region: 'us-east-1', refreshedAt: '2026-12-03T00:00:00.000Z' });
+
+  const refreshed = await service.refreshProviderModels('codex');
+  assert.equal(refreshes, 1);
+  assert.deepEqual(refreshed.BEDROCK, { region: 'us-east-1', refreshedAt: '2026-12-04T00:00:00.000Z' });
+  // Merged like any other read: the listed models, then the custom rows.
+  assert.deepEqual(refreshed.OPTIONS.map((option) => option.value), ['openai.example', 'my-model']);
+});
+
+test('a refresh reads the catalog of an adapter with nothing to list again', async () => {
+  const calls: LLMProvider[] = [];
+  const { service } = createTestService({ onCatalogRead: (provider) => calls.push(provider) });
+
+  const models = await service.refreshProviderModels('cursor');
+
+  assert.deepEqual(calls, ['cursor']);
+  assert.equal(models.DEFAULT, 'cursor-default');
+  assert.equal('BEDROCK' in models, false);
 });

@@ -1,6 +1,6 @@
 # NAS 分支完整提交记录（自动生成）
 
-官方基线：`v1.37.12` (`1f4bac9aa6656107159a832ec5bb040de0e58ab3`)。历史覆盖至生成时的 HEAD：`79773d40658c8b3f54d8ea57c37ea3c952e0a408`。
+官方基线：`v1.37.12` (`1f4bac9aa6656107159a832ec5bb040de0e58ab3`)。历史覆盖至生成时的 HEAD：`14cf14ca304a7567b26af1fe9bb6e866f5647b08`。
 
 功能说明和回退依赖见 [维护指南](README.md)，完整净差异见 [文件索引](file-index.md)。不要手动编辑本文件。
 
@@ -10,9 +10,93 @@
 
 | 状态 | 文件 | 原路径 |
 | --- | --- | --- |
+| M | [CHANGELOG.md](../../CHANGELOG.md) | — |
+| M | [docs/architecture/03-conversation-handoff.md](../../docs/architecture/03-conversation-handoff.md) | — |
 | M | [docs/nas/README.md](../../docs/nas/README.md) | — |
-| M | [docs/nas/upstream-base.txt](../../docs/nas/upstream-base.txt) | — |
 | M | [docs/nas/upstream-sync-policy.md](../../docs/nas/upstream-sync-policy.md) | — |
+| M | [package.json](../../package.json) | — |
+| M | [pnpm-lock.yaml](../../pnpm-lock.yaml) | — |
+| M | [server/modules/database/repositories/sessions.db.ts](../../server/modules/database/repositories/sessions.db.ts) | — |
+| M | [server/modules/providers/list/claude/claude-auth.provider.ts](../../server/modules/providers/list/claude/claude-auth.provider.ts) | — |
+| M | [server/modules/providers/list/claude/claude-models.provider.ts](../../server/modules/providers/list/claude/claude-models.provider.ts) | — |
+| M | [server/modules/providers/list/claude/claude-runtime.provider.ts](../../server/modules/providers/list/claude/claude-runtime.provider.ts) | — |
+| M | [server/modules/providers/list/codex/codex-auth.provider.ts](../../server/modules/providers/list/codex/codex-auth.provider.ts) | — |
+| M | [server/modules/providers/list/codex/codex-models.provider.ts](../../server/modules/providers/list/codex/codex-models.provider.ts) | — |
+| M | [server/modules/providers/list/opencode/opencode-models.provider.ts](../../server/modules/providers/list/opencode/opencode-models.provider.ts) | — |
+| M | [server/modules/providers/provider.routes.ts](../../server/modules/providers/provider.routes.ts) | — |
+| A | [server/modules/providers/services/bedrock-models.service.ts](../../server/modules/providers/services/bedrock-models.service.ts) | — |
+| M | [server/modules/providers/services/claude-settings-permissions.service.ts](../../server/modules/providers/services/claude-settings-permissions.service.ts) | — |
+| M | [server/modules/providers/services/provider-models.service.ts](../../server/modules/providers/services/provider-models.service.ts) | — |
+| A | [server/modules/providers/tests/bedrock-model-catalogs.test.ts](../../server/modules/providers/tests/bedrock-model-catalogs.test.ts) | — |
+| A | [server/modules/providers/tests/bedrock-models.service.test.ts](../../server/modules/providers/tests/bedrock-models.service.test.ts) | — |
+| M | [server/modules/providers/tests/claude-auth.test.ts](../../server/modules/providers/tests/claude-auth.test.ts) | — |
+| A | [server/modules/providers/tests/claude-session-capture.test.ts](../../server/modules/providers/tests/claude-session-capture.test.ts) | — |
+| A | [server/modules/providers/tests/codex-auth.test.ts](../../server/modules/providers/tests/codex-auth.test.ts) | — |
+| M | [server/modules/providers/tests/opencode-models.test.ts](../../server/modules/providers/tests/opencode-models.test.ts) | — |
+| M | [server/modules/providers/tests/provider-models.service.test.ts](../../server/modules/providers/tests/provider-models.service.test.ts) | — |
+| M | [server/modules/providers/tests/provider.routes.test.ts](../../server/modules/providers/tests/provider.routes.test.ts) | — |
+| M | [server/modules/websocket/services/chat-run-registry.service.ts](../../server/modules/websocket/services/chat-run-registry.service.ts) | — |
+| M | [server/modules/websocket/services/chat-websocket.service.ts](../../server/modules/websocket/services/chat-websocket.service.ts) | — |
+| M | [server/modules/websocket/tests/chat-edit-send.test.ts](../../server/modules/websocket/tests/chat-edit-send.test.ts) | — |
+| M | [server/shared/interfaces.ts](../../server/shared/interfaces.ts) | — |
+| M | [server/shared/types.ts](../../server/shared/types.ts) | — |
+| M | [server/shared/utils.ts](../../server/shared/utils.ts) | — |
+| M | [src/modules/chat/ChatInterface.tsx](../../src/modules/chat/ChatInterface.tsx) | — |
+| M | [src/modules/chat/hooks/useChatComposerState.ts](../../src/modules/chat/hooks/useChatComposerState.ts) | — |
+| M | [src/modules/chat/hooks/useChatMessages.ts](../../src/modules/chat/hooks/useChatMessages.ts) | — |
+| M | [src/modules/chat/hooks/useChatProviderState.ts](../../src/modules/chat/hooks/useChatProviderState.ts) | — |
+| M | [src/modules/chat/hooks/useChatSessionState.ts](../../src/modules/chat/hooks/useChatSessionState.ts) | — |
+| M | [src/modules/chat/modals/ModelLibraryPanel.tsx](../../src/modules/chat/modals/ModelLibraryPanel.tsx) | — |
+| M | [src/modules/chat/tests/customModelEffort.test.tsx](../../src/modules/chat/tests/customModelEffort.test.tsx) | — |
+| M | [src/modules/chat/tests/customModelsOnly.test.tsx](../../src/modules/chat/tests/customModelsOnly.test.tsx) | — |
+| A | [src/modules/chat/tests/markdownQuoteLinks.test.tsx](../../src/modules/chat/tests/markdownQuoteLinks.test.tsx) | — |
+| A | [src/modules/chat/tests/mcpToolOutput.test.tsx](../../src/modules/chat/tests/mcpToolOutput.test.tsx) | — |
+| A | [src/modules/chat/tests/modelLibraryBedrock.test.tsx](../../src/modules/chat/tests/modelLibraryBedrock.test.tsx) | — |
+| A | [src/modules/chat/tests/quoteReply.test.ts](../../src/modules/chat/tests/quoteReply.test.ts) | — |
+| A | [src/modules/chat/tests/quoteSelectionMenu.test.tsx](../../src/modules/chat/tests/quoteSelectionMenu.test.tsx) | — |
+| A | [src/modules/chat/tests/quoteSourceJump.test.tsx](../../src/modules/chat/tests/quoteSourceJump.test.tsx) | — |
+| M | [src/modules/chat/tests/searchTargetLocator.test.ts](../../src/modules/chat/tests/searchTargetLocator.test.ts) | — |
+| M | [src/modules/chat/tests/useChatMessages.test.ts](../../src/modules/chat/tests/useChatMessages.test.ts) | — |
+| M | [src/modules/chat/tools/ToolRenderer.tsx](../../src/modules/chat/tools/ToolRenderer.tsx) | — |
+| M | [src/modules/chat/tools/configs/toolConfigs.ts](../../src/modules/chat/tools/configs/toolConfigs.ts) | — |
+| M | [src/modules/chat/transcript/ChatMessagesPane.tsx](../../src/modules/chat/transcript/ChatMessagesPane.tsx) | — |
+| M | [src/modules/chat/transcript/Markdown.tsx](../../src/modules/chat/transcript/Markdown.tsx) | — |
+| M | [src/modules/chat/transcript/MessageComponent.tsx](../../src/modules/chat/transcript/MessageComponent.tsx) | — |
+| A | [src/modules/chat/transcript/QuoteSelectionMenu.tsx](../../src/modules/chat/transcript/QuoteSelectionMenu.tsx) | — |
+| A | [src/modules/chat/utils/quoteReply.ts](../../src/modules/chat/utils/quoteReply.ts) | — |
+| M | [src/modules/chat/utils/searchTargetLocator.ts](../../src/modules/chat/utils/searchTargetLocator.ts) | — |
+| M | [src/modules/i18n/config.ts](../../src/modules/i18n/config.ts) | — |
+| M | [src/modules/i18n/locales/cs/chat.json](../../src/modules/i18n/locales/cs/chat.json) | — |
+| M | [src/modules/i18n/locales/de/chat.json](../../src/modules/i18n/locales/de/chat.json) | — |
+| M | [src/modules/i18n/locales/en/chat.json](../../src/modules/i18n/locales/en/chat.json) | — |
+| M | [src/modules/i18n/locales/es/chat.json](../../src/modules/i18n/locales/es/chat.json) | — |
+| M | [src/modules/i18n/locales/fr/chat.json](../../src/modules/i18n/locales/fr/chat.json) | — |
+| M | [src/modules/i18n/locales/he/chat.json](../../src/modules/i18n/locales/he/chat.json) | — |
+| M | [src/modules/i18n/locales/id/chat.json](../../src/modules/i18n/locales/id/chat.json) | — |
+| M | [src/modules/i18n/locales/it/chat.json](../../src/modules/i18n/locales/it/chat.json) | — |
+| M | [src/modules/i18n/locales/ja/auth.json](../../src/modules/i18n/locales/ja/auth.json) | — |
+| M | [src/modules/i18n/locales/ja/chat.json](../../src/modules/i18n/locales/ja/chat.json) | — |
+| M | [src/modules/i18n/locales/ja/codeEditor.json](../../src/modules/i18n/locales/ja/codeEditor.json) | — |
+| M | [src/modules/i18n/locales/ja/common.json](../../src/modules/i18n/locales/ja/common.json) | — |
+| A | [src/modules/i18n/locales/ja/git.json](../../src/modules/i18n/locales/ja/git.json) | — |
+| M | [src/modules/i18n/locales/ja/settings.json](../../src/modules/i18n/locales/ja/settings.json) | — |
+| M | [src/modules/i18n/locales/ja/sidebar.json](../../src/modules/i18n/locales/ja/sidebar.json) | — |
+| M | [src/modules/i18n/locales/ja/tasks.json](../../src/modules/i18n/locales/ja/tasks.json) | — |
+| M | [src/modules/i18n/locales/ko/chat.json](../../src/modules/i18n/locales/ko/chat.json) | — |
+| M | [src/modules/i18n/locales/pt-BR/chat.json](../../src/modules/i18n/locales/pt-BR/chat.json) | — |
+| M | [src/modules/i18n/locales/ru/chat.json](../../src/modules/i18n/locales/ru/chat.json) | — |
+| M | [src/modules/i18n/locales/tr/chat.json](../../src/modules/i18n/locales/tr/chat.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/chat.json](../../src/modules/i18n/locales/zh-CN/chat.json) | — |
+| M | [src/modules/i18n/locales/zh-TW/chat.json](../../src/modules/i18n/locales/zh-TW/chat.json) | — |
+| M | [src/modules/project-workspace/ProjectMainRegion.tsx](../../src/modules/project-workspace/ProjectMainRegion.tsx) | — |
+| M | [src/modules/project-workspace/WorkspaceMain.tsx](../../src/modules/project-workspace/WorkspaceMain.tsx) | — |
+| M | [src/modules/project-workspace/context/ProjectsStateContext.tsx](../../src/modules/project-workspace/context/ProjectsStateContext.tsx) | — |
+| M | [src/modules/settings/tabs/agents-settings/sections/content/AccountContent.tsx](../../src/modules/settings/tabs/agents-settings/sections/content/AccountContent.tsx) | — |
+| A | [src/modules/settings/tests/accountContentBedrock.test.tsx](../../src/modules/settings/tests/accountContentBedrock.test.tsx) | — |
+| M | [src/shared/api.ts](../../src/shared/api.ts) | — |
+| M | [src/shared/hooks/useVersionCheck.ts](../../src/shared/hooks/useVersionCheck.ts) | — |
+| A | [src/shared/tests/compareVersions.test.ts](../../src/shared/tests/compareVersions.test.ts) | — |
+| M | [src/shared/types.ts](../../src/shared/types.ts) | — |
 
 ## NAS 主线提交
 
@@ -3584,6 +3668,17 @@
   - `tsconfig.json`
   - `vite.config.js`
   - `vitest.setup.ts`
+
+### 14cf14ca · 2026-12-08 · docs: record verified v1.37.12 upstream baseline
+
+- 完整提交：`14cf14ca304a7567b26af1fe9bb6e866f5647b08`
+- 相对第一父提交涉及文件：
+
+  - `docs/nas/README.md`
+  - `docs/nas/commit-log.md`
+  - `docs/nas/file-index.md`
+  - `docs/nas/upstream-base.txt`
+  - `docs/nas/upstream-sync-policy.md`
 
 ## 从 PR / 其他分支合入的提交
 

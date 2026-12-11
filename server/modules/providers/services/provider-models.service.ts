@@ -145,6 +145,7 @@ const mergeProviderModels = (
     // Copied so no caller can mutate the shared capability matrix.
     EFFORT_LEVELS: [...readCustomModelEffortLevels(provider)],
     CUSTOM_MODELS_ONLY: customModelsOnly,
+    ...(predefined.BEDROCK ? { BEDROCK: predefined.BEDROCK } : {}),
   };
 };
 
@@ -165,7 +166,9 @@ const filterSelectableModels = (
   if (!families?.length) return catalog;
 
   const options = catalog.OPTIONS.filter(({ value }) => {
-    const id = value.toLowerCase();
+    const normalizedId = value.toLowerCase();
+    // Bedrock can prefix the same Codex model with a geography and vendor.
+    const id = catalog.BEDROCK ? normalizedId.replace(/^(?:[a-z0-9-]+\.)?openai\./, '') : normalizedId;
     return !families.some((family) => id === family || id.startsWith(`${family}-`));
   });
   if (!options.length || options.length === catalog.OPTIONS.length) return catalog;
@@ -251,6 +254,17 @@ export const createProviderModelsService = (dependencies: ProviderModelsServiceD
     const predefined = await resolveProvider(provider).models.getSupportedModels();
     const merged = readMergedCatalog(provider, predefined);
     return forSelection ? filterSelectableModels(provider, merged) : merged;
+  };
+
+  /**
+   * Has the adapter list its models again where it lists them from outside
+   * the source tree (Claude and Codex on Amazon Bedrock), and returns the
+   * merged catalog. For every other adapter this reads the catalog as usual.
+   */
+  const refreshProviderModels = async (provider: LLMProvider): Promise<ProviderModelsDefinition> => {
+    const models = resolveProvider(provider).models;
+    const predefined = await (models.refreshSupportedModels?.() ?? models.getSupportedModels());
+    return filterSelectableModels(provider, readMergedCatalog(provider, predefined));
   };
 
   /**
@@ -650,6 +664,7 @@ export const createProviderModelsService = (dependencies: ProviderModelsServiceD
 
   return {
     getProviderModels,
+    refreshProviderModels,
     setCustomModelsOnly,
     createCustomModel,
     updateCustomModel,
