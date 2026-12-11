@@ -1,6 +1,6 @@
 # NAS 分支完整提交记录（自动生成）
 
-官方基线：`v1.37.12` (`1f4bac9aa6656107159a832ec5bb040de0e58ab3`)。历史覆盖至生成时的 HEAD：`14cf14ca304a7567b26af1fe9bb6e866f5647b08`。
+官方基线：`v1.37.13` (`5223ff3b33912658a9a379082f6acdcdef07b33e`)。历史覆盖至生成时的 HEAD：`73523d4fbd32bf4c6add7b9edf7ddb756ccb99b9`。
 
 功能说明和回退依赖见 [维护指南](README.md)，完整净差异见 [文件索引](file-index.md)。不要手动编辑本文件。
 
@@ -10,93 +10,7 @@
 
 | 状态 | 文件 | 原路径 |
 | --- | --- | --- |
-| M | [CHANGELOG.md](../../CHANGELOG.md) | — |
-| M | [docs/architecture/03-conversation-handoff.md](../../docs/architecture/03-conversation-handoff.md) | — |
-| M | [docs/nas/README.md](../../docs/nas/README.md) | — |
-| M | [docs/nas/upstream-sync-policy.md](../../docs/nas/upstream-sync-policy.md) | — |
-| M | [package.json](../../package.json) | — |
-| M | [pnpm-lock.yaml](../../pnpm-lock.yaml) | — |
-| M | [server/modules/database/repositories/sessions.db.ts](../../server/modules/database/repositories/sessions.db.ts) | — |
-| M | [server/modules/providers/list/claude/claude-auth.provider.ts](../../server/modules/providers/list/claude/claude-auth.provider.ts) | — |
-| M | [server/modules/providers/list/claude/claude-models.provider.ts](../../server/modules/providers/list/claude/claude-models.provider.ts) | — |
-| M | [server/modules/providers/list/claude/claude-runtime.provider.ts](../../server/modules/providers/list/claude/claude-runtime.provider.ts) | — |
-| M | [server/modules/providers/list/codex/codex-auth.provider.ts](../../server/modules/providers/list/codex/codex-auth.provider.ts) | — |
-| M | [server/modules/providers/list/codex/codex-models.provider.ts](../../server/modules/providers/list/codex/codex-models.provider.ts) | — |
-| M | [server/modules/providers/list/opencode/opencode-models.provider.ts](../../server/modules/providers/list/opencode/opencode-models.provider.ts) | — |
-| M | [server/modules/providers/provider.routes.ts](../../server/modules/providers/provider.routes.ts) | — |
-| A | [server/modules/providers/services/bedrock-models.service.ts](../../server/modules/providers/services/bedrock-models.service.ts) | — |
-| M | [server/modules/providers/services/claude-settings-permissions.service.ts](../../server/modules/providers/services/claude-settings-permissions.service.ts) | — |
-| M | [server/modules/providers/services/provider-models.service.ts](../../server/modules/providers/services/provider-models.service.ts) | — |
-| A | [server/modules/providers/tests/bedrock-model-catalogs.test.ts](../../server/modules/providers/tests/bedrock-model-catalogs.test.ts) | — |
-| A | [server/modules/providers/tests/bedrock-models.service.test.ts](../../server/modules/providers/tests/bedrock-models.service.test.ts) | — |
-| M | [server/modules/providers/tests/claude-auth.test.ts](../../server/modules/providers/tests/claude-auth.test.ts) | — |
-| A | [server/modules/providers/tests/claude-session-capture.test.ts](../../server/modules/providers/tests/claude-session-capture.test.ts) | — |
-| A | [server/modules/providers/tests/codex-auth.test.ts](../../server/modules/providers/tests/codex-auth.test.ts) | — |
-| M | [server/modules/providers/tests/opencode-models.test.ts](../../server/modules/providers/tests/opencode-models.test.ts) | — |
-| M | [server/modules/providers/tests/provider-models.service.test.ts](../../server/modules/providers/tests/provider-models.service.test.ts) | — |
-| M | [server/modules/providers/tests/provider.routes.test.ts](../../server/modules/providers/tests/provider.routes.test.ts) | — |
-| M | [server/modules/websocket/services/chat-run-registry.service.ts](../../server/modules/websocket/services/chat-run-registry.service.ts) | — |
-| M | [server/modules/websocket/services/chat-websocket.service.ts](../../server/modules/websocket/services/chat-websocket.service.ts) | — |
-| M | [server/modules/websocket/tests/chat-edit-send.test.ts](../../server/modules/websocket/tests/chat-edit-send.test.ts) | — |
-| M | [server/shared/interfaces.ts](../../server/shared/interfaces.ts) | — |
-| M | [server/shared/types.ts](../../server/shared/types.ts) | — |
-| M | [server/shared/utils.ts](../../server/shared/utils.ts) | — |
-| M | [src/modules/chat/ChatInterface.tsx](../../src/modules/chat/ChatInterface.tsx) | — |
-| M | [src/modules/chat/hooks/useChatComposerState.ts](../../src/modules/chat/hooks/useChatComposerState.ts) | — |
-| M | [src/modules/chat/hooks/useChatMessages.ts](../../src/modules/chat/hooks/useChatMessages.ts) | — |
-| M | [src/modules/chat/hooks/useChatProviderState.ts](../../src/modules/chat/hooks/useChatProviderState.ts) | — |
-| M | [src/modules/chat/hooks/useChatSessionState.ts](../../src/modules/chat/hooks/useChatSessionState.ts) | — |
-| M | [src/modules/chat/modals/ModelLibraryPanel.tsx](../../src/modules/chat/modals/ModelLibraryPanel.tsx) | — |
-| M | [src/modules/chat/tests/customModelEffort.test.tsx](../../src/modules/chat/tests/customModelEffort.test.tsx) | — |
-| M | [src/modules/chat/tests/customModelsOnly.test.tsx](../../src/modules/chat/tests/customModelsOnly.test.tsx) | — |
-| A | [src/modules/chat/tests/markdownQuoteLinks.test.tsx](../../src/modules/chat/tests/markdownQuoteLinks.test.tsx) | — |
-| A | [src/modules/chat/tests/mcpToolOutput.test.tsx](../../src/modules/chat/tests/mcpToolOutput.test.tsx) | — |
-| A | [src/modules/chat/tests/modelLibraryBedrock.test.tsx](../../src/modules/chat/tests/modelLibraryBedrock.test.tsx) | — |
-| A | [src/modules/chat/tests/quoteReply.test.ts](../../src/modules/chat/tests/quoteReply.test.ts) | — |
-| A | [src/modules/chat/tests/quoteSelectionMenu.test.tsx](../../src/modules/chat/tests/quoteSelectionMenu.test.tsx) | — |
-| A | [src/modules/chat/tests/quoteSourceJump.test.tsx](../../src/modules/chat/tests/quoteSourceJump.test.tsx) | — |
-| M | [src/modules/chat/tests/searchTargetLocator.test.ts](../../src/modules/chat/tests/searchTargetLocator.test.ts) | — |
-| M | [src/modules/chat/tests/useChatMessages.test.ts](../../src/modules/chat/tests/useChatMessages.test.ts) | — |
-| M | [src/modules/chat/tools/ToolRenderer.tsx](../../src/modules/chat/tools/ToolRenderer.tsx) | — |
-| M | [src/modules/chat/tools/configs/toolConfigs.ts](../../src/modules/chat/tools/configs/toolConfigs.ts) | — |
-| M | [src/modules/chat/transcript/ChatMessagesPane.tsx](../../src/modules/chat/transcript/ChatMessagesPane.tsx) | — |
-| M | [src/modules/chat/transcript/Markdown.tsx](../../src/modules/chat/transcript/Markdown.tsx) | — |
-| M | [src/modules/chat/transcript/MessageComponent.tsx](../../src/modules/chat/transcript/MessageComponent.tsx) | — |
-| A | [src/modules/chat/transcript/QuoteSelectionMenu.tsx](../../src/modules/chat/transcript/QuoteSelectionMenu.tsx) | — |
-| A | [src/modules/chat/utils/quoteReply.ts](../../src/modules/chat/utils/quoteReply.ts) | — |
-| M | [src/modules/chat/utils/searchTargetLocator.ts](../../src/modules/chat/utils/searchTargetLocator.ts) | — |
-| M | [src/modules/i18n/config.ts](../../src/modules/i18n/config.ts) | — |
-| M | [src/modules/i18n/locales/cs/chat.json](../../src/modules/i18n/locales/cs/chat.json) | — |
-| M | [src/modules/i18n/locales/de/chat.json](../../src/modules/i18n/locales/de/chat.json) | — |
-| M | [src/modules/i18n/locales/en/chat.json](../../src/modules/i18n/locales/en/chat.json) | — |
-| M | [src/modules/i18n/locales/es/chat.json](../../src/modules/i18n/locales/es/chat.json) | — |
-| M | [src/modules/i18n/locales/fr/chat.json](../../src/modules/i18n/locales/fr/chat.json) | — |
-| M | [src/modules/i18n/locales/he/chat.json](../../src/modules/i18n/locales/he/chat.json) | — |
-| M | [src/modules/i18n/locales/id/chat.json](../../src/modules/i18n/locales/id/chat.json) | — |
-| M | [src/modules/i18n/locales/it/chat.json](../../src/modules/i18n/locales/it/chat.json) | — |
-| M | [src/modules/i18n/locales/ja/auth.json](../../src/modules/i18n/locales/ja/auth.json) | — |
-| M | [src/modules/i18n/locales/ja/chat.json](../../src/modules/i18n/locales/ja/chat.json) | — |
-| M | [src/modules/i18n/locales/ja/codeEditor.json](../../src/modules/i18n/locales/ja/codeEditor.json) | — |
-| M | [src/modules/i18n/locales/ja/common.json](../../src/modules/i18n/locales/ja/common.json) | — |
-| A | [src/modules/i18n/locales/ja/git.json](../../src/modules/i18n/locales/ja/git.json) | — |
-| M | [src/modules/i18n/locales/ja/settings.json](../../src/modules/i18n/locales/ja/settings.json) | — |
-| M | [src/modules/i18n/locales/ja/sidebar.json](../../src/modules/i18n/locales/ja/sidebar.json) | — |
-| M | [src/modules/i18n/locales/ja/tasks.json](../../src/modules/i18n/locales/ja/tasks.json) | — |
-| M | [src/modules/i18n/locales/ko/chat.json](../../src/modules/i18n/locales/ko/chat.json) | — |
-| M | [src/modules/i18n/locales/pt-BR/chat.json](../../src/modules/i18n/locales/pt-BR/chat.json) | — |
-| M | [src/modules/i18n/locales/ru/chat.json](../../src/modules/i18n/locales/ru/chat.json) | — |
-| M | [src/modules/i18n/locales/tr/chat.json](../../src/modules/i18n/locales/tr/chat.json) | — |
-| M | [src/modules/i18n/locales/zh-CN/chat.json](../../src/modules/i18n/locales/zh-CN/chat.json) | — |
-| M | [src/modules/i18n/locales/zh-TW/chat.json](../../src/modules/i18n/locales/zh-TW/chat.json) | — |
-| M | [src/modules/project-workspace/ProjectMainRegion.tsx](../../src/modules/project-workspace/ProjectMainRegion.tsx) | — |
-| M | [src/modules/project-workspace/WorkspaceMain.tsx](../../src/modules/project-workspace/WorkspaceMain.tsx) | — |
-| M | [src/modules/project-workspace/context/ProjectsStateContext.tsx](../../src/modules/project-workspace/context/ProjectsStateContext.tsx) | — |
-| M | [src/modules/settings/tabs/agents-settings/sections/content/AccountContent.tsx](../../src/modules/settings/tabs/agents-settings/sections/content/AccountContent.tsx) | — |
-| A | [src/modules/settings/tests/accountContentBedrock.test.tsx](../../src/modules/settings/tests/accountContentBedrock.test.tsx) | — |
-| M | [src/shared/api.ts](../../src/shared/api.ts) | — |
-| M | [src/shared/hooks/useVersionCheck.ts](../../src/shared/hooks/useVersionCheck.ts) | — |
-| A | [src/shared/tests/compareVersions.test.ts](../../src/shared/tests/compareVersions.test.ts) | — |
-| M | [src/shared/types.ts](../../src/shared/types.ts) | — |
+| M | [docs/nas/upstream-base.txt](../../docs/nas/upstream-base.txt) | — |
 
 ## NAS 主线提交
 
@@ -3679,6 +3593,439 @@
   - `docs/nas/file-index.md`
   - `docs/nas/upstream-base.txt`
   - `docs/nas/upstream-sync-policy.md`
+
+### 73523d4f · 2026-12-11 · chore: merge official CloudCLI v1.37.13 with C137 compatibility
+
+- 完整提交：`73523d4fbd32bf4c6add7b9edf7ddb756ccb99b9`（合并提交，整体回退应使用 `git revert -m 1`）
+- 相对第一父提交涉及文件：
+
+  - `CHANGELOG.md`
+  - `docs/architecture/03-conversation-handoff.md`
+  - `docs/nas/README.md`
+  - `docs/nas/commit-log.md`
+  - `docs/nas/file-index.md`
+  - `docs/nas/upstream-sync-policy.md`
+  - `package.json`
+  - `pnpm-lock.yaml`
+  - `server/modules/database/repositories/sessions.db.ts`
+  - `server/modules/providers/list/claude/claude-auth.provider.ts`
+  - `server/modules/providers/list/claude/claude-models.provider.ts`
+  - `server/modules/providers/list/claude/claude-runtime.provider.ts`
+  - `server/modules/providers/list/codex/codex-auth.provider.ts`
+  - `server/modules/providers/list/codex/codex-models.provider.ts`
+  - `server/modules/providers/list/opencode/opencode-models.provider.ts`
+  - `server/modules/providers/provider.routes.ts`
+  - `server/modules/providers/services/bedrock-models.service.ts`
+  - `server/modules/providers/services/claude-settings-permissions.service.ts`
+  - `server/modules/providers/services/provider-models.service.ts`
+  - `server/modules/providers/tests/bedrock-model-catalogs.test.ts`
+  - `server/modules/providers/tests/bedrock-models.service.test.ts`
+  - `server/modules/providers/tests/claude-auth.test.ts`
+  - `server/modules/providers/tests/claude-session-capture.test.ts`
+  - `server/modules/providers/tests/codex-auth.test.ts`
+  - `server/modules/providers/tests/opencode-models.test.ts`
+  - `server/modules/providers/tests/provider-models.service.test.ts`
+  - `server/modules/providers/tests/provider.routes.test.ts`
+  - `server/modules/websocket/services/chat-run-registry.service.ts`
+  - `server/modules/websocket/services/chat-websocket.service.ts`
+  - `server/modules/websocket/tests/chat-edit-send.test.ts`
+  - `server/shared/interfaces.ts`
+  - `server/shared/types.ts`
+  - `server/shared/utils.ts`
+  - `src/modules/chat/ChatInterface.tsx`
+  - `src/modules/chat/hooks/useChatComposerState.ts`
+  - `src/modules/chat/hooks/useChatMessages.ts`
+  - `src/modules/chat/hooks/useChatProviderState.ts`
+  - `src/modules/chat/hooks/useChatSessionState.ts`
+  - `src/modules/chat/modals/ModelLibraryPanel.tsx`
+  - `src/modules/chat/tests/customModelEffort.test.tsx`
+  - `src/modules/chat/tests/customModelsOnly.test.tsx`
+  - `src/modules/chat/tests/markdownQuoteLinks.test.tsx`
+  - `src/modules/chat/tests/mcpToolOutput.test.tsx`
+  - `src/modules/chat/tests/modelLibraryBedrock.test.tsx`
+  - `src/modules/chat/tests/quoteReply.test.ts`
+  - `src/modules/chat/tests/quoteSelectionMenu.test.tsx`
+  - `src/modules/chat/tests/quoteSourceJump.test.tsx`
+  - `src/modules/chat/tests/searchTargetLocator.test.ts`
+  - `src/modules/chat/tests/useChatMessages.test.ts`
+  - `src/modules/chat/tools/ToolRenderer.tsx`
+  - `src/modules/chat/tools/configs/toolConfigs.ts`
+  - `src/modules/chat/transcript/ChatMessagesPane.tsx`
+  - `src/modules/chat/transcript/Markdown.tsx`
+  - `src/modules/chat/transcript/MessageComponent.tsx`
+  - `src/modules/chat/transcript/QuoteSelectionMenu.tsx`
+  - `src/modules/chat/utils/quoteReply.ts`
+  - `src/modules/chat/utils/searchTargetLocator.ts`
+  - `src/modules/i18n/config.ts`
+  - `src/modules/i18n/locales/cs/chat.json`
+  - `src/modules/i18n/locales/de/chat.json`
+  - `src/modules/i18n/locales/en/chat.json`
+  - `src/modules/i18n/locales/es/chat.json`
+  - `src/modules/i18n/locales/fr/chat.json`
+  - `src/modules/i18n/locales/he/chat.json`
+  - `src/modules/i18n/locales/id/chat.json`
+  - `src/modules/i18n/locales/it/chat.json`
+  - `src/modules/i18n/locales/ja/auth.json`
+  - `src/modules/i18n/locales/ja/chat.json`
+  - `src/modules/i18n/locales/ja/codeEditor.json`
+  - `src/modules/i18n/locales/ja/common.json`
+  - `src/modules/i18n/locales/ja/git.json`
+  - `src/modules/i18n/locales/ja/settings.json`
+  - `src/modules/i18n/locales/ja/sidebar.json`
+  - `src/modules/i18n/locales/ja/tasks.json`
+  - `src/modules/i18n/locales/ko/chat.json`
+  - `src/modules/i18n/locales/pt-BR/chat.json`
+  - `src/modules/i18n/locales/ru/chat.json`
+  - `src/modules/i18n/locales/tr/chat.json`
+  - `src/modules/i18n/locales/zh-CN/chat.json`
+  - `src/modules/i18n/locales/zh-TW/chat.json`
+  - `src/modules/project-workspace/ProjectMainRegion.tsx`
+  - `src/modules/project-workspace/WorkspaceMain.tsx`
+  - `src/modules/project-workspace/context/ProjectsStateContext.tsx`
+  - `src/modules/settings/tabs/agents-settings/sections/content/AccountContent.tsx`
+  - `src/modules/settings/tests/accountContentBedrock.test.tsx`
+  - `src/shared/api.ts`
+  - `src/shared/hooks/useVersionCheck.ts`
+  - `src/shared/tests/compareVersions.test.ts`
+  - `src/shared/types.ts`
+  - `.dockerignore`
+  - `.env.example`
+  - `.finesse/log.json`
+  - `.github/workflows/desktop-linux-branch-build.yml`
+  - `.gitignore`
+  - `.husky/pre-commit`
+  - `.oxlintrc.json`
+  - `AGENTS.md`
+  - `README.md`
+  - `deploy/CHANGELOG.md`
+  - `deploy/README.md`
+  - `deploy/agent-api.conf`
+  - `deploy/bootstrap-user.py`
+  - `deploy/cache-frontend.py`
+  - `deploy/cloudcli-backend.service`
+  - `deploy/configure-cloudflare.py`
+  - `deploy/frontend.conf`
+  - `deploy/publish-frontend.py`
+  - `deploy/publish-plugins.py`
+  - `deploy/publish-static.mjs`
+  - `deploy/run-backend.py`
+  - `deploy/static-cdn.json`
+  - `deploy/summarize-cloudcli-traffic.py`
+  - `deploy/verify-services.py`
+  - `docs/codex-app-server-rollout.md`
+  - `docs/nas/browser-backend-traffic.md`
+  - `docs/nas/codex-agent-monitor-plan.md`
+  - `docs/nas/request-compression.md`
+  - `docs/nas/upstream-1376-memory.md`
+  - `docs/nas/upstream-base.txt`
+  - `index.html`
+  - `local-plugins/cloudcli-codex-agents/README.md`
+  - `local-plugins/cloudcli-codex-agents/manifest.json`
+  - `local-plugins/cloudcli-codex-agents/package.json`
+  - `local-plugins/cloudcli-codex-agents/pnpm-lock.yaml`
+  - `local-plugins/cloudcli-codex-agents/pnpm-workspace.yaml`
+  - `local-plugins/cloudcli-codex-agents/src/history.ts`
+  - `local-plugins/cloudcli-codex-agents/src/index.ts`
+  - `local-plugins/cloudcli-codex-agents/src/reader.ts`
+  - `local-plugins/cloudcli-codex-agents/src/server.ts`
+  - `local-plugins/cloudcli-codex-agents/tsconfig.json`
+  - `local-plugins/cloudcli-host-dashboard/README.md`
+  - `local-plugins/cloudcli-host-dashboard/icon.svg`
+  - `local-plugins/cloudcli-host-dashboard/manifest.json`
+  - `local-plugins/cloudcli-host-dashboard/package.json`
+  - `local-plugins/cloudcli-host-dashboard/pnpm-lock.yaml`
+  - `local-plugins/cloudcli-host-dashboard/pnpm-workspace.yaml`
+  - `local-plugins/cloudcli-host-dashboard/src/index.ts`
+  - `local-plugins/cloudcli-host-dashboard/src/metrics.test.ts`
+  - `local-plugins/cloudcli-host-dashboard/src/metrics.ts`
+  - `local-plugins/cloudcli-host-dashboard/src/server.ts`
+  - `local-plugins/cloudcli-host-dashboard/tsconfig.json`
+  - `package-lock.json`
+  - `pnpm-workspace.yaml`
+  - `public/favicon-c137-a6353f89.ico`
+  - `public/favicon-c137-a6353f89.png`
+  - `public/favicon.ico`
+  - `public/favicon.png`
+  - `public/favicon.svg`
+  - `public/icons/c137-a6353f89-128.png`
+  - `public/icons/c137-a6353f89-144.png`
+  - `public/icons/c137-a6353f89-152.png`
+  - `public/icons/c137-a6353f89-180.png`
+  - `public/icons/c137-a6353f89-192.png`
+  - `public/icons/c137-a6353f89-384.png`
+  - `public/icons/c137-a6353f89-512.png`
+  - `public/icons/c137-a6353f89-72.png`
+  - `public/icons/c137-a6353f89-96.png`
+  - `public/icons/icon-128x128.png`
+  - `public/icons/icon-144x144.png`
+  - `public/icons/icon-152x152.png`
+  - `public/icons/icon-180x180.png`
+  - `public/icons/icon-192x192.png`
+  - `public/icons/icon-384x384.png`
+  - `public/icons/icon-512x512.png`
+  - `public/icons/icon-72x72.png`
+  - `public/icons/icon-96x96.png`
+  - `public/logo-128.png`
+  - `public/logo-256.png`
+  - `public/logo-32.png`
+  - `public/logo-512.png`
+  - `public/logo-64.png`
+  - `public/manifest.json`
+  - `public/sw.js`
+  - `scripts/generate-brand-icons.mjs`
+  - `scripts/record-nas-changes.mjs`
+  - `server/index.ts`
+  - `server/modules/agent/agent.routes.ts`
+  - `server/modules/assets/assets.routes.ts`
+  - `server/modules/assets/services/image-assets.service.ts`
+  - `server/modules/assets/upload.middleware.ts`
+  - `server/modules/auth/cors-policy.service.ts`
+  - `server/modules/auth/index.ts`
+  - `server/modules/auth/response-cache.middleware.ts`
+  - `server/modules/auth/tests/cors-policy.test.ts`
+  - `server/modules/commands/commands.routes.ts`
+  - `server/modules/database/index.ts`
+  - `server/modules/database/migrations.ts`
+  - `server/modules/database/repositories/codex-context.db.ts`
+  - `server/modules/database/schema.ts`
+  - `server/modules/file-tree/file-tree.routes.ts`
+  - `server/modules/file-tree/file-tree.service.ts`
+  - `server/modules/file-tree/tests/file-tree.service.test.ts`
+  - `server/modules/notifications/index.ts`
+  - `server/modules/notifications/services/notification-orchestrator.service.js`
+  - `server/modules/plugins/plugin-process.service.ts`
+  - `server/modules/plugins/plugins.routes.ts`
+  - `server/modules/plugins/tests/plugins.service.test.ts`
+  - `server/modules/projects/project-clone.routes.ts`
+  - `server/modules/projects/services/project-delete.service.ts`
+  - `server/modules/providers/README.md`
+  - `server/modules/providers/index.ts`
+  - `server/modules/providers/list/claude/claude-session-synchronizer.provider.ts`
+  - `server/modules/providers/list/codex/codex-app-server.client.ts`
+  - `server/modules/providers/list/codex/codex-app-server.config.ts`
+  - `server/modules/providers/list/codex/codex-app-server.process.ts`
+  - `server/modules/providers/list/codex/codex-app-server.runtime.ts`
+  - `server/modules/providers/list/codex/codex-app-server.transport.ts`
+  - `server/modules/providers/list/codex/codex-cli.ts`
+  - `server/modules/providers/list/codex/codex-runtime.provider.ts`
+  - `server/modules/providers/list/codex/codex-sessions.provider.ts`
+  - `server/modules/providers/list/opencode/opencode-auth.provider.ts`
+  - `server/modules/providers/list/opencode/opencode-config.ts`
+  - `server/modules/providers/list/opencode/opencode-sessions.provider.ts`
+  - `server/modules/providers/services/codex-context-limits.service.ts`
+  - `server/modules/providers/services/codex-history-images.service.ts`
+  - `server/modules/providers/services/codex-history-reader.service.ts`
+  - `server/modules/providers/services/codex-image-context.service.ts`
+  - `server/modules/providers/services/codex-image-proxy.service.ts`
+  - `server/modules/providers/services/codex-request-compression.service.ts`
+  - `server/modules/providers/services/provider-cli.service.ts`
+  - `server/modules/providers/services/provider-runtime.service.ts`
+  - `server/modules/providers/services/provider-session-settings.service.ts`
+  - `server/modules/providers/services/provider-token-usage.service.ts`
+  - `server/modules/providers/services/session-history-cache.service.ts`
+  - `server/modules/providers/services/sessions-watcher.service.ts`
+  - `server/modules/providers/services/sessions.service.ts`
+  - `server/modules/providers/tests/codex-app-server.process.test.ts`
+  - `server/modules/providers/tests/codex-app-server.runtime.test.ts`
+  - `server/modules/providers/tests/codex-app-server.transport.test.ts`
+  - `server/modules/providers/tests/codex-cli.test.ts`
+  - `server/modules/providers/tests/codex-context-limits.service.test.ts`
+  - `server/modules/providers/tests/codex-history-memory.test.ts`
+  - `server/modules/providers/tests/codex-image-cleanup.test.ts`
+  - `server/modules/providers/tests/codex-models.test.ts`
+  - `server/modules/providers/tests/codex-request-compression.test.ts`
+  - `server/modules/providers/tests/codex-runtime.test.ts`
+  - `server/modules/providers/tests/codex-sessions.test.ts`
+  - `server/modules/providers/tests/codex-side-question.test.ts`
+  - `server/modules/providers/tests/opencode-sessions.test.ts`
+  - `server/modules/providers/tests/provider-abort-notifications.test.ts`
+  - `server/modules/providers/tests/provider-cli.service.test.ts`
+  - `server/modules/providers/tests/provider-runtime.service.test.ts`
+  - `server/modules/providers/tests/provider-token-usage.service.test.ts`
+  - `server/modules/providers/tests/session-history-cache.service.test.ts`
+  - `server/modules/providers/tests/sessions-watcher.test.ts`
+  - `server/modules/scheduled-messages/scheduled-messages.routes.ts`
+  - `server/modules/scheduled-messages/services/scheduled-message-dispatcher.service.ts`
+  - `server/modules/scheduled-messages/tests/scheduled-messages.test.ts`
+  - `server/modules/user/tests/user.service.test.ts`
+  - `server/modules/websocket/README.md`
+  - `server/modules/websocket/services/chat-session-writer.service.ts`
+  - `server/modules/websocket/services/shell-websocket.service.ts`
+  - `server/modules/websocket/tests/chat-run-registry.test.ts`
+  - `server/modules/websocket/tests/chat-steer.test.ts`
+  - `server/shared/image-attachments.ts`
+  - `server/shared/index.ts`
+  - `server/shared/tests/read-only-roots.test.ts`
+  - `server/shared/tests/workspace-path-map.test.ts`
+  - `server/tsconfig.json`
+  - `src/App.tsx`
+  - `src/assets/c137-logo.webp`
+  - `src/assets/user-avatar.jpg`
+  - `src/modules/auth/AuthLoadingScreen.tsx`
+  - `src/modules/auth/AuthScreenLayout.tsx`
+  - `src/modules/auth/context/AuthContext.tsx`
+  - `src/modules/auth/tests/authTokenRefreshRemount.test.tsx`
+  - `src/modules/chat/composer/ActivityIndicator.tsx`
+  - `src/modules/chat/composer/ChatComposer.tsx`
+  - `src/modules/chat/composer/ComposerMenuPrimitives.tsx`
+  - `src/modules/chat/composer/ComposerModelMenu.tsx`
+  - `src/modules/chat/composer/ModelGroupList.tsx`
+  - `src/modules/chat/composer/PermissionRequestsBanner.tsx`
+  - `src/modules/chat/composer/QueuedMessageCard.tsx`
+  - `src/modules/chat/composer/TokenUsageSummary.tsx`
+  - `src/modules/chat/context/TranscriptSessionContext.ts`
+  - `src/modules/chat/hooks/useChatRealtimeHandlers.ts`
+  - `src/modules/chat/hooks/useCodexFastState.ts`
+  - `src/modules/chat/hooks/useSessionStore.ts`
+  - `src/modules/chat/modals/CodexContextPanel.tsx`
+  - `src/modules/chat/modals/CommandResultModal.tsx`
+  - `src/modules/chat/tests/AskUserQuestionPanel.test.tsx`
+  - `src/modules/chat/tests/AsyncQuestionCard.test.tsx`
+  - `src/modules/chat/tests/activityIndicatorBackground.test.tsx`
+  - `src/modules/chat/tests/chatInterfaceScheduledMessagesSubscribe.test.tsx`
+  - `src/modules/chat/tests/chatProviderModels.test.ts`
+  - `src/modules/chat/tests/codexFastState.test.ts`
+  - `src/modules/chat/tests/composerQueuedFollowUps.test.ts`
+  - `src/modules/chat/tests/composerSendOverBackgroundWork.test.ts`
+  - `src/modules/chat/tests/composerTextEditing.test.tsx`
+  - `src/modules/chat/tests/composerToolsSettingsResolution.test.ts`
+  - `src/modules/chat/tests/contextUsageDisplay.test.tsx`
+  - `src/modules/chat/tests/fileReferenceLinks.test.tsx`
+  - `src/modules/chat/tests/leaveSessionWithBackgroundWork.test.tsx`
+  - `src/modules/chat/tests/markdownImage.test.tsx`
+  - `src/modules/chat/tests/permissionRequestsBanner.test.tsx`
+  - `src/modules/chat/tests/questionPanelTokenUsage.test.tsx`
+  - `src/modules/chat/tests/sessionMessageReconciliation.test.ts`
+  - `src/modules/chat/tests/sessionStoreTruncate.test.tsx`
+  - `src/modules/chat/tests/tokenUsageSummaryFormat.test.tsx`
+  - `src/modules/chat/tools/InteractiveRenderers/AskUserQuestionPanel.tsx`
+  - `src/modules/chat/tools/SubagentPanel.tsx`
+  - `src/modules/chat/transcript/AsyncQuestionCard.tsx`
+  - `src/modules/chat/transcript/BackgroundTasksStrip.tsx`
+  - `src/modules/chat/transcript/WorkspaceFileLink.tsx`
+  - `src/modules/chat/utils/sessionMessageReconciliation.ts`
+  - `src/modules/code-editor/CodeEditorBinaryFile.tsx`
+  - `src/modules/code-editor/CodeEditorHeader.tsx`
+  - `src/modules/code-editor/CodeEditorMediaPreview.tsx`
+  - `src/modules/code-editor/hooks/useCodeEditorDocument.ts`
+  - `src/modules/code-editor/utils/binaryFile.ts`
+  - `src/modules/code-editor/utils/previewableFile.ts`
+  - `src/modules/codex-agents/CodexAgentsActivity.tsx`
+  - `src/modules/codex-agents/CodexAgentsPanel.tsx`
+  - `src/modules/codex-agents/CodexAgentsPlugin.tsx`
+  - `src/modules/codex-agents/context/CodexAgentsContext.tsx`
+  - `src/modules/codex-agents/index.ts`
+  - `src/modules/codex-agents/tests/codexAgentsState.test.tsx`
+  - `src/modules/command-palette/CommandPalette.tsx`
+  - `src/modules/file-tree/FileTree.tsx`
+  - `src/modules/file-tree/FileTreeNode.tsx`
+  - `src/modules/file-tree/hooks/useFileTreeData.ts`
+  - `src/modules/i18n/locales/cs/auth.json`
+  - `src/modules/i18n/locales/cs/common.json`
+  - `src/modules/i18n/locales/cs/settings.json`
+  - `src/modules/i18n/locales/cs/sidebar.json`
+  - `src/modules/i18n/locales/de/auth.json`
+  - `src/modules/i18n/locales/de/common.json`
+  - `src/modules/i18n/locales/de/settings.json`
+  - `src/modules/i18n/locales/de/sidebar.json`
+  - `src/modules/i18n/locales/en/auth.json`
+  - `src/modules/i18n/locales/en/common.json`
+  - `src/modules/i18n/locales/en/settings.json`
+  - `src/modules/i18n/locales/en/sidebar.json`
+  - `src/modules/i18n/locales/es/auth.json`
+  - `src/modules/i18n/locales/es/common.json`
+  - `src/modules/i18n/locales/es/settings.json`
+  - `src/modules/i18n/locales/es/sidebar.json`
+  - `src/modules/i18n/locales/fr/auth.json`
+  - `src/modules/i18n/locales/fr/common.json`
+  - `src/modules/i18n/locales/fr/settings.json`
+  - `src/modules/i18n/locales/fr/sidebar.json`
+  - `src/modules/i18n/locales/he/auth.json`
+  - `src/modules/i18n/locales/he/common.json`
+  - `src/modules/i18n/locales/he/settings.json`
+  - `src/modules/i18n/locales/he/sidebar.json`
+  - `src/modules/i18n/locales/id/auth.json`
+  - `src/modules/i18n/locales/id/common.json`
+  - `src/modules/i18n/locales/id/settings.json`
+  - `src/modules/i18n/locales/id/sidebar.json`
+  - `src/modules/i18n/locales/it/auth.json`
+  - `src/modules/i18n/locales/it/common.json`
+  - `src/modules/i18n/locales/it/settings.json`
+  - `src/modules/i18n/locales/it/sidebar.json`
+  - `src/modules/i18n/locales/ko/auth.json`
+  - `src/modules/i18n/locales/ko/common.json`
+  - `src/modules/i18n/locales/ko/settings.json`
+  - `src/modules/i18n/locales/ko/sidebar.json`
+  - `src/modules/i18n/locales/pt-BR/auth.json`
+  - `src/modules/i18n/locales/pt-BR/common.json`
+  - `src/modules/i18n/locales/pt-BR/settings.json`
+  - `src/modules/i18n/locales/pt-BR/sidebar.json`
+  - `src/modules/i18n/locales/ru/auth.json`
+  - `src/modules/i18n/locales/ru/common.json`
+  - `src/modules/i18n/locales/ru/settings.json`
+  - `src/modules/i18n/locales/ru/sidebar.json`
+  - `src/modules/i18n/locales/tr/auth.json`
+  - `src/modules/i18n/locales/tr/common.json`
+  - `src/modules/i18n/locales/tr/settings.json`
+  - `src/modules/i18n/locales/tr/sidebar.json`
+  - `src/modules/i18n/locales/zh-CN/auth.json`
+  - `src/modules/i18n/locales/zh-CN/common.json`
+  - `src/modules/i18n/locales/zh-CN/git.json`
+  - `src/modules/i18n/locales/zh-CN/settings.json`
+  - `src/modules/i18n/locales/zh-CN/sidebar.json`
+  - `src/modules/i18n/locales/zh-TW/auth.json`
+  - `src/modules/i18n/locales/zh-TW/common.json`
+  - `src/modules/i18n/locales/zh-TW/settings.json`
+  - `src/modules/i18n/locales/zh-TW/sidebar.json`
+  - `src/modules/plugins/PluginIcon.tsx`
+  - `src/modules/plugins/PluginTabContent.tsx`
+  - `src/modules/plugins/tests/hostDashboardPolling.test.ts`
+  - `src/modules/plugins/tests/pluginGitErrors.test.tsx`
+  - `src/modules/plugins/tests/pluginToolRendererLifecycle.test.tsx`
+  - `src/modules/project-creation-wizard/FolderBrowserModal.tsx`
+  - `src/modules/project-creation-wizard/utils/workspaceApi.ts`
+  - `src/modules/project-workspace/ProjectWorkspaceRoute.tsx`
+  - `src/modules/project-workspace/WorkspaceHeader.tsx`
+  - `src/modules/quick-settings-panel/QuickSettingsPanelView.tsx`
+  - `src/modules/settings/DefaultDirectorySetting.tsx`
+  - `src/modules/settings/Settings.tsx`
+  - `src/modules/settings/hooks/useSettingsController.ts`
+  - `src/modules/settings/tabs/AppearanceSettingsTab.tsx`
+  - `src/modules/settings/tabs/agents-settings/AgentsSettingsTab.tsx`
+  - `src/modules/settings/tabs/agents-settings/sections/AgentCategoryContentSection.tsx`
+  - `src/modules/settings/tabs/agents-settings/sections/content/PermissionsContent.tsx`
+  - `src/modules/settings/tabs/agents-settings/sections/content/ProviderCliVersion.tsx`
+  - `src/modules/settings/tests/codexPermissionsRuntime.test.tsx`
+  - `src/modules/settings/tests/fontSizeControls.test.tsx`
+  - `src/modules/settings/tests/notificationWebhookCard.test.tsx`
+  - `src/modules/shell/utils/socket.ts`
+  - `src/modules/sidebar/SidebarCollapsed.tsx`
+  - `src/modules/sidebar/SidebarFooter.tsx`
+  - `src/modules/sidebar/SidebarHeader.tsx`
+  - `src/shared/chatDrafts.ts`
+  - `src/shared/constants.ts`
+  - `src/shared/context/SessionProtectionContext.tsx`
+  - `src/shared/context/UiPreferencesContext.tsx`
+  - `src/shared/context/WebSocketContext.tsx`
+  - `src/shared/hooks/useAdaptivePolling.ts`
+  - `src/shared/hooks/useDefaultDirectory.ts`
+  - `src/shared/hooks/useFontSizes.ts`
+  - `src/shared/hooks/useSessionProtection.ts`
+  - `src/shared/tests/adaptivePolling.test.tsx`
+  - `src/shared/tests/authenticatedFetch.test.ts`
+  - `src/shared/tests/backgroundSessionActivity.test.tsx`
+  - `src/shared/tests/chatDrafts.test.ts`
+  - `src/shared/tests/fontSizes.test.tsx`
+  - `src/shared/tests/pageTitle.test.ts`
+  - `src/shared/tests/readApiJson.test.ts`
+  - `src/shared/tests/snapshotRequests.test.ts`
+  - `src/shared/tests/useVersionCheck.test.tsx`
+  - `src/shared/tests/versionApi.test.ts`
+  - `src/shared/userSettings.ts`
+  - `src/shared/utils.ts`
+  - `tsconfig.json`
+  - `vite.config.js`
+  - `vitest.setup.ts`
 
 ## 从 PR / 其他分支合入的提交
 
