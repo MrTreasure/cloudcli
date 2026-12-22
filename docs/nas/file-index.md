@@ -1,8 +1,8 @@
 # NAS 相对官方版本的完整文件索引（自动生成）
 
-官方基线：`v1.37.13` (`5223ff3b33912658a9a379082f6acdcdef07b33e`)。历史覆盖至生成时的 HEAD：`7d3e0a6a72edc92cd1102533d2a6be8a12fe28d1`。
+官方基线：`v1.37.13` (`5223ff3b33912658a9a379082f6acdcdef07b33e`)。历史覆盖至生成时的 HEAD：`2a1888603ca2d6b3d44aafef7c27f476b91fd367`。
 
-记录基线与当前暂存树之间的全部净差异，共 378 个文件；已提交后又完整回退的文件可在 [提交记录](commit-log.md) 查到。
+记录基线与当前暂存树之间的全部净差异，共 444 个文件；已提交后又完整回退的文件可在 [提交记录](commit-log.md) 查到。
 
 状态：A 新增、M 修改、D 删除、R 重命名、C 复制。源码之外的 NAS 本机数据库、CLI 配置和凭据由各机器自行维护，参见 [部署说明](../../deploy/README.md)。
 
@@ -16,6 +16,7 @@
 | M | [.husky/pre-commit](../../.husky/pre-commit) | — |
 | M | [.oxlintrc.json](../../.oxlintrc.json) | — |
 | M | [AGENTS.md](../../AGENTS.md) | — |
+| M | [CHANGELOG.md](../../CHANGELOG.md) | — |
 | A | [deploy/agent-api.conf](../../deploy/agent-api.conf) | — |
 | A | [deploy/bootstrap-user.py](../../deploy/bootstrap-user.py) | — |
 | A | [deploy/cache-frontend.py](../../deploy/cache-frontend.py) | — |
@@ -41,6 +42,20 @@
 | A | [docs/nas/upstream-1376-memory.md](../../docs/nas/upstream-1376-memory.md) | — |
 | A | [docs/nas/upstream-base.txt](../../docs/nas/upstream-base.txt) | — |
 | A | [docs/nas/upstream-sync-policy.md](../../docs/nas/upstream-sync-policy.md) | — |
+| M | [docs/nginx-subpath-template.conf](../../docs/nginx-subpath-template.conf) | — |
+| M | [electron/desktopWindow.js](../../electron/desktopWindow.js) | — |
+| A | [electron/desktopWindow.test.js](../../electron/desktopWindow.test.js) | — |
+| M | [electron/launcher/launcher.css](../../electron/launcher/launcher.css) | — |
+| M | [electron/launcher/launcher.js](../../electron/launcher/launcher.js) | — |
+| M | [electron/main.js](../../electron/main.js) | — |
+| M | [electron/preload.cjs](../../electron/preload.cjs) | — |
+| A | [electron/preload.test.js](../../electron/preload.test.js) | — |
+| A | [electron/servers.js](../../electron/servers.js) | — |
+| A | [electron/servers.test.js](../../electron/servers.test.js) | — |
+| M | [electron/tabs.js](../../electron/tabs.js) | — |
+| A | [electron/tabs.test.js](../../electron/tabs.test.js) | — |
+| M | [electron/viewHost.js](../../electron/viewHost.js) | — |
+| A | [electron/viewHost.test.js](../../electron/viewHost.test.js) | — |
 | M | [index.html](../../index.html) | — |
 | A | [local-plugins/cloudcli-codex-agents/manifest.json](../../local-plugins/cloudcli-codex-agents/manifest.json) | — |
 | A | [local-plugins/cloudcli-codex-agents/package.json](../../local-plugins/cloudcli-codex-agents/package.json) | — |
@@ -109,15 +124,21 @@
 | M | [server/modules/auth/index.ts](../../server/modules/auth/index.ts) | — |
 | A | [server/modules/auth/response-cache.middleware.ts](../../server/modules/auth/response-cache.middleware.ts) | — |
 | A | [server/modules/auth/tests/cors-policy.test.ts](../../server/modules/auth/tests/cors-policy.test.ts) | — |
+| M | [server/modules/cli/cli.service.ts](../../server/modules/cli/cli.service.ts) | — |
+| M | [server/modules/cli/tests/cli.service.test.ts](../../server/modules/cli/tests/cli.service.test.ts) | — |
 | M | [server/modules/commands/commands.routes.ts](../../server/modules/commands/commands.routes.ts) | — |
 | M | [server/modules/database/index.ts](../../server/modules/database/index.ts) | — |
 | M | [server/modules/database/migrations.ts](../../server/modules/database/migrations.ts) | — |
 | A | [server/modules/database/repositories/codex-context.db.ts](../../server/modules/database/repositories/codex-context.db.ts) | — |
 | M | [server/modules/database/repositories/sessions.db.ts](../../server/modules/database/repositories/sessions.db.ts) | — |
 | M | [server/modules/database/schema.ts](../../server/modules/database/schema.ts) | — |
+| M | [server/modules/database/tests/sessions.db.integration.test.ts](../../server/modules/database/tests/sessions.db.integration.test.ts) | — |
+| M | [server/modules/file-tree/file-tree.module.ts](../../server/modules/file-tree/file-tree.module.ts) | — |
 | M | [server/modules/file-tree/file-tree.routes.ts](../../server/modules/file-tree/file-tree.routes.ts) | — |
 | M | [server/modules/file-tree/file-tree.service.ts](../../server/modules/file-tree/file-tree.service.ts) | — |
+| M | [server/modules/file-tree/tests/file-tree.routes.test.ts](../../server/modules/file-tree/tests/file-tree.routes.test.ts) | — |
 | M | [server/modules/file-tree/tests/file-tree.service.test.ts](../../server/modules/file-tree/tests/file-tree.service.test.ts) | — |
+| A | [server/modules/file-tree/tests/file-tree.upload-limits.test.ts](../../server/modules/file-tree/tests/file-tree.upload-limits.test.ts) | — |
 | M | [server/modules/notifications/index.ts](../../server/modules/notifications/index.ts) | — |
 | M | [server/modules/notifications/services/notification-orchestrator.service.js](../../server/modules/notifications/services/notification-orchestrator.service.js) | — |
 | M | [server/modules/plugins/plugin-process.service.ts](../../server/modules/plugins/plugin-process.service.ts) | — |
@@ -138,6 +159,7 @@
 | M | [server/modules/providers/list/codex/codex-models.provider.ts](../../server/modules/providers/list/codex/codex-models.provider.ts) | — |
 | M | [server/modules/providers/list/codex/codex-runtime.provider.ts](../../server/modules/providers/list/codex/codex-runtime.provider.ts) | — |
 | M | [server/modules/providers/list/codex/codex-sessions.provider.ts](../../server/modules/providers/list/codex/codex-sessions.provider.ts) | — |
+| M | [server/modules/providers/list/cursor/cursor-runtime.provider.js](../../server/modules/providers/list/cursor/cursor-runtime.provider.js) | — |
 | M | [server/modules/providers/list/opencode/opencode-auth.provider.ts](../../server/modules/providers/list/opencode/opencode-auth.provider.ts) | — |
 | M | [server/modules/providers/list/opencode/opencode-config.ts](../../server/modules/providers/list/opencode/opencode-config.ts) | — |
 | M | [server/modules/providers/list/opencode/opencode-sessions.provider.ts](../../server/modules/providers/list/opencode/opencode-sessions.provider.ts) | — |
@@ -158,6 +180,7 @@
 | M | [server/modules/providers/services/sessions-watcher.service.ts](../../server/modules/providers/services/sessions-watcher.service.ts) | — |
 | M | [server/modules/providers/services/sessions.service.ts](../../server/modules/providers/services/sessions.service.ts) | — |
 | M | [server/modules/providers/tests/bedrock-model-catalogs.test.ts](../../server/modules/providers/tests/bedrock-model-catalogs.test.ts) | — |
+| M | [server/modules/providers/tests/claude-sessions.test.ts](../../server/modules/providers/tests/claude-sessions.test.ts) | — |
 | A | [server/modules/providers/tests/codex-app-server.process.test.ts](../../server/modules/providers/tests/codex-app-server.process.test.ts) | — |
 | A | [server/modules/providers/tests/codex-app-server.runtime.test.ts](../../server/modules/providers/tests/codex-app-server.runtime.test.ts) | — |
 | A | [server/modules/providers/tests/codex-app-server.transport.test.ts](../../server/modules/providers/tests/codex-app-server.transport.test.ts) | — |
@@ -170,6 +193,7 @@
 | M | [server/modules/providers/tests/codex-runtime.test.ts](../../server/modules/providers/tests/codex-runtime.test.ts) | — |
 | M | [server/modules/providers/tests/codex-sessions.test.ts](../../server/modules/providers/tests/codex-sessions.test.ts) | — |
 | M | [server/modules/providers/tests/codex-side-question.test.ts](../../server/modules/providers/tests/codex-side-question.test.ts) | — |
+| A | [server/modules/providers/tests/cursor-message-boundary.test.ts](../../server/modules/providers/tests/cursor-message-boundary.test.ts) | — |
 | M | [server/modules/providers/tests/opencode-sessions.test.ts](../../server/modules/providers/tests/opencode-sessions.test.ts) | — |
 | M | [server/modules/providers/tests/provider-abort-notifications.test.ts](../../server/modules/providers/tests/provider-abort-notifications.test.ts) | — |
 | M | [server/modules/providers/tests/provider-cli.service.test.ts](../../server/modules/providers/tests/provider-cli.service.test.ts) | — |
@@ -182,6 +206,13 @@
 | M | [server/modules/scheduled-messages/scheduled-messages.routes.ts](../../server/modules/scheduled-messages/scheduled-messages.routes.ts) | — |
 | M | [server/modules/scheduled-messages/services/scheduled-message-dispatcher.service.ts](../../server/modules/scheduled-messages/services/scheduled-message-dispatcher.service.ts) | — |
 | M | [server/modules/scheduled-messages/tests/scheduled-messages.test.ts](../../server/modules/scheduled-messages/tests/scheduled-messages.test.ts) | — |
+| M | [server/modules/system/index.ts](../../server/modules/system/index.ts) | — |
+| A | [server/modules/system/keep-awake.service.ts](../../server/modules/system/keep-awake.service.ts) | — |
+| M | [server/modules/system/system.module.ts](../../server/modules/system/system.module.ts) | — |
+| M | [server/modules/system/system.routes.ts](../../server/modules/system/system.routes.ts) | — |
+| A | [server/modules/system/tests/keep-awake.integration.test.ts](../../server/modules/system/tests/keep-awake.integration.test.ts) | — |
+| A | [server/modules/system/tests/keep-awake.routes.test.ts](../../server/modules/system/tests/keep-awake.routes.test.ts) | — |
+| A | [server/modules/system/tests/keep-awake.service.test.ts](../../server/modules/system/tests/keep-awake.service.test.ts) | — |
 | M | [server/modules/user/tests/user.service.test.ts](../../server/modules/user/tests/user.service.test.ts) | — |
 | M | [server/modules/websocket/README.md](../../server/modules/websocket/README.md) | — |
 | M | [server/modules/websocket/services/chat-run-registry.service.ts](../../server/modules/websocket/services/chat-run-registry.service.ts) | — |
@@ -189,12 +220,14 @@
 | M | [server/modules/websocket/services/chat-websocket.service.ts](../../server/modules/websocket/services/chat-websocket.service.ts) | — |
 | M | [server/modules/websocket/services/shell-websocket.service.ts](../../server/modules/websocket/services/shell-websocket.service.ts) | — |
 | M | [server/modules/websocket/tests/chat-edit-send.test.ts](../../server/modules/websocket/tests/chat-edit-send.test.ts) | — |
+| A | [server/modules/websocket/tests/chat-missing-project-folder.test.ts](../../server/modules/websocket/tests/chat-missing-project-folder.test.ts) | — |
 | M | [server/modules/websocket/tests/chat-run-registry.test.ts](../../server/modules/websocket/tests/chat-run-registry.test.ts) | — |
 | M | [server/modules/websocket/tests/chat-steer.test.ts](../../server/modules/websocket/tests/chat-steer.test.ts) | — |
 | M | [server/shared/image-attachments.ts](../../server/shared/image-attachments.ts) | — |
 | M | [server/shared/index.ts](../../server/shared/index.ts) | — |
 | M | [server/shared/interfaces.ts](../../server/shared/interfaces.ts) | — |
 | M | [server/shared/tests/read-only-roots.test.ts](../../server/shared/tests/read-only-roots.test.ts) | — |
+| A | [server/shared/tests/upload-max-file-size.test.ts](../../server/shared/tests/upload-max-file-size.test.ts) | — |
 | A | [server/shared/tests/workspace-path-map.test.ts](../../server/shared/tests/workspace-path-map.test.ts) | — |
 | M | [server/shared/types.ts](../../server/shared/types.ts) | — |
 | M | [server/shared/utils.ts](../../server/shared/utils.ts) | — |
@@ -216,7 +249,9 @@
 | M | [src/modules/chat/composer/QueuedMessageCard.tsx](../../src/modules/chat/composer/QueuedMessageCard.tsx) | — |
 | M | [src/modules/chat/composer/TokenUsageSummary.tsx](../../src/modules/chat/composer/TokenUsageSummary.tsx) | — |
 | M | [src/modules/chat/context/TranscriptSessionContext.ts](../../src/modules/chat/context/TranscriptSessionContext.ts) | — |
+| M | [src/modules/chat/export/buildTranscriptHtml.tsx](../../src/modules/chat/export/buildTranscriptHtml.tsx) | — |
 | M | [src/modules/chat/hooks/useChatComposerState.ts](../../src/modules/chat/hooks/useChatComposerState.ts) | — |
+| A | [src/modules/chat/hooks/useChatFontFamily.ts](../../src/modules/chat/hooks/useChatFontFamily.ts) | — |
 | M | [src/modules/chat/hooks/useChatMessages.ts](../../src/modules/chat/hooks/useChatMessages.ts) | — |
 | M | [src/modules/chat/hooks/useChatProviderState.ts](../../src/modules/chat/hooks/useChatProviderState.ts) | — |
 | M | [src/modules/chat/hooks/useChatRealtimeHandlers.ts](../../src/modules/chat/hooks/useChatRealtimeHandlers.ts) | — |
@@ -225,27 +260,41 @@
 | M | [src/modules/chat/hooks/useSessionStore.ts](../../src/modules/chat/hooks/useSessionStore.ts) | — |
 | A | [src/modules/chat/modals/CodexContextPanel.tsx](../../src/modules/chat/modals/CodexContextPanel.tsx) | — |
 | M | [src/modules/chat/modals/CommandResultModal.tsx](../../src/modules/chat/modals/CommandResultModal.tsx) | — |
+| M | [src/modules/chat/modals/ModelLibraryPanel.tsx](../../src/modules/chat/modals/ModelLibraryPanel.tsx) | — |
 | M | [src/modules/chat/tests/activityIndicatorBackground.test.tsx](../../src/modules/chat/tests/activityIndicatorBackground.test.tsx) | — |
 | A | [src/modules/chat/tests/AskUserQuestionPanel.test.tsx](../../src/modules/chat/tests/AskUserQuestionPanel.test.tsx) | — |
 | A | [src/modules/chat/tests/AsyncQuestionCard.test.tsx](../../src/modules/chat/tests/AsyncQuestionCard.test.tsx) | — |
+| M | [src/modules/chat/tests/backgroundWorkAfterComplete.test.tsx](../../src/modules/chat/tests/backgroundWorkAfterComplete.test.tsx) | — |
+| A | [src/modules/chat/tests/chatFontFamily.test.tsx](../../src/modules/chat/tests/chatFontFamily.test.tsx) | — |
 | M | [src/modules/chat/tests/chatInterfaceScheduledMessagesSubscribe.test.tsx](../../src/modules/chat/tests/chatInterfaceScheduledMessagesSubscribe.test.tsx) | — |
 | M | [src/modules/chat/tests/chatProviderModels.test.ts](../../src/modules/chat/tests/chatProviderModels.test.ts) | — |
+| A | [src/modules/chat/tests/clockSkewUserEcho.test.tsx](../../src/modules/chat/tests/clockSkewUserEcho.test.tsx) | — |
 | A | [src/modules/chat/tests/codexFastState.test.ts](../../src/modules/chat/tests/codexFastState.test.ts) | — |
 | M | [src/modules/chat/tests/composerQueuedFollowUps.test.ts](../../src/modules/chat/tests/composerQueuedFollowUps.test.ts) | — |
 | M | [src/modules/chat/tests/composerSendOverBackgroundWork.test.ts](../../src/modules/chat/tests/composerSendOverBackgroundWork.test.ts) | — |
 | A | [src/modules/chat/tests/composerTextEditing.test.tsx](../../src/modules/chat/tests/composerTextEditing.test.tsx) | — |
 | M | [src/modules/chat/tests/composerToolsSettingsResolution.test.ts](../../src/modules/chat/tests/composerToolsSettingsResolution.test.ts) | — |
 | A | [src/modules/chat/tests/contextUsageDisplay.test.tsx](../../src/modules/chat/tests/contextUsageDisplay.test.tsx) | — |
+| M | [src/modules/chat/tests/customModelEffort.test.tsx](../../src/modules/chat/tests/customModelEffort.test.tsx) | — |
 | M | [src/modules/chat/tests/fileReferenceLinks.test.tsx](../../src/modules/chat/tests/fileReferenceLinks.test.tsx) | — |
 | M | [src/modules/chat/tests/leaveSessionWithBackgroundWork.test.tsx](../../src/modules/chat/tests/leaveSessionWithBackgroundWork.test.tsx) | — |
 | M | [src/modules/chat/tests/markdownImage.test.tsx](../../src/modules/chat/tests/markdownImage.test.tsx) | — |
+| M | [src/modules/chat/tests/permissionPromptReplay.test.tsx](../../src/modules/chat/tests/permissionPromptReplay.test.tsx) | — |
 | A | [src/modules/chat/tests/permissionRequestsBanner.test.tsx](../../src/modules/chat/tests/permissionRequestsBanner.test.tsx) | — |
 | M | [src/modules/chat/tests/questionPanelTokenUsage.test.tsx](../../src/modules/chat/tests/questionPanelTokenUsage.test.tsx) | — |
+| M | [src/modules/chat/tests/scheduledMessagesLiveUpdates.test.tsx](../../src/modules/chat/tests/scheduledMessagesLiveUpdates.test.tsx) | — |
 | M | [src/modules/chat/tests/sessionMessageReconciliation.test.ts](../../src/modules/chat/tests/sessionMessageReconciliation.test.ts) | — |
+| M | [src/modules/chat/tests/sessionNameSpeech.test.tsx](../../src/modules/chat/tests/sessionNameSpeech.test.tsx) | — |
 | M | [src/modules/chat/tests/sessionStoreTruncate.test.tsx](../../src/modules/chat/tests/sessionStoreTruncate.test.tsx) | — |
+| M | [src/modules/chat/tests/sideQuestionRealtime.test.tsx](../../src/modules/chat/tests/sideQuestionRealtime.test.tsx) | — |
+| A | [src/modules/chat/tests/streamingMessageBoundary.test.tsx](../../src/modules/chat/tests/streamingMessageBoundary.test.tsx) | — |
+| M | [src/modules/chat/tests/tokenBudgetSessionScope.test.tsx](../../src/modules/chat/tests/tokenBudgetSessionScope.test.tsx) | — |
 | M | [src/modules/chat/tests/tokenUsageSummaryFormat.test.tsx](../../src/modules/chat/tests/tokenUsageSummaryFormat.test.tsx) | — |
+| M | [src/modules/chat/tests/transcriptExport.test.tsx](../../src/modules/chat/tests/transcriptExport.test.tsx) | — |
+| M | [src/modules/chat/tests/transcriptScrollOwnership.test.tsx](../../src/modules/chat/tests/transcriptScrollOwnership.test.tsx) | — |
 | M | [src/modules/chat/tools/InteractiveRenderers/AskUserQuestionPanel.tsx](../../src/modules/chat/tools/InteractiveRenderers/AskUserQuestionPanel.tsx) | — |
 | M | [src/modules/chat/tools/SubagentPanel.tsx](../../src/modules/chat/tools/SubagentPanel.tsx) | — |
+| M | [src/modules/chat/tools/ToolErrorDisplay.tsx](../../src/modules/chat/tools/ToolErrorDisplay.tsx) | — |
 | A | [src/modules/chat/transcript/AsyncQuestionCard.tsx](../../src/modules/chat/transcript/AsyncQuestionCard.tsx) | — |
 | M | [src/modules/chat/transcript/BackgroundTasksStrip.tsx](../../src/modules/chat/transcript/BackgroundTasksStrip.tsx) | — |
 | M | [src/modules/chat/transcript/ChatMessagesPane.tsx](../../src/modules/chat/transcript/ChatMessagesPane.tsx) | — |
@@ -267,8 +316,12 @@
 | A | [src/modules/codex-agents/tests/codexAgentsState.test.tsx](../../src/modules/codex-agents/tests/codexAgentsState.test.tsx) | — |
 | M | [src/modules/command-palette/CommandPalette.tsx](../../src/modules/command-palette/CommandPalette.tsx) | — |
 | M | [src/modules/file-tree/FileTree.tsx](../../src/modules/file-tree/FileTree.tsx) | — |
+| M | [src/modules/file-tree/FileTreeHeader.tsx](../../src/modules/file-tree/FileTreeHeader.tsx) | — |
 | M | [src/modules/file-tree/FileTreeNode.tsx](../../src/modules/file-tree/FileTreeNode.tsx) | — |
 | M | [src/modules/file-tree/hooks/useFileTreeData.ts](../../src/modules/file-tree/hooks/useFileTreeData.ts) | — |
+| M | [src/modules/file-tree/hooks/useFileTreeUpload.ts](../../src/modules/file-tree/hooks/useFileTreeUpload.ts) | — |
+| A | [src/modules/file-tree/tests/uploadButtonLabel.test.tsx](../../src/modules/file-tree/tests/uploadButtonLabel.test.tsx) | — |
+| A | [src/modules/file-tree/tests/uploadLimits.test.ts](../../src/modules/file-tree/tests/uploadLimits.test.ts) | — |
 | M | [src/modules/i18n/locales/cs/auth.json](../../src/modules/i18n/locales/cs/auth.json) | — |
 | M | [src/modules/i18n/locales/cs/common.json](../../src/modules/i18n/locales/cs/common.json) | — |
 | M | [src/modules/i18n/locales/cs/settings.json](../../src/modules/i18n/locales/cs/settings.json) | — |
@@ -340,20 +393,28 @@
 | M | [src/modules/plugins/tests/pluginToolRendererLifecycle.test.tsx](../../src/modules/plugins/tests/pluginToolRendererLifecycle.test.tsx) | — |
 | M | [src/modules/project-creation-wizard/FolderBrowserModal.tsx](../../src/modules/project-creation-wizard/FolderBrowserModal.tsx) | — |
 | M | [src/modules/project-creation-wizard/utils/workspaceApi.ts](../../src/modules/project-creation-wizard/utils/workspaceApi.ts) | — |
+| M | [src/modules/project-workspace/hooks/useVisualViewportKeyboardOffset.ts](../../src/modules/project-workspace/hooks/useVisualViewportKeyboardOffset.ts) | — |
 | M | [src/modules/project-workspace/ProjectWorkspaceRoute.tsx](../../src/modules/project-workspace/ProjectWorkspaceRoute.tsx) | — |
+| A | [src/modules/project-workspace/tests/visualViewportKeyboardOffset.test.tsx](../../src/modules/project-workspace/tests/visualViewportKeyboardOffset.test.tsx) | — |
 | M | [src/modules/project-workspace/WorkspaceHeader.tsx](../../src/modules/project-workspace/WorkspaceHeader.tsx) | — |
 | M | [src/modules/project-workspace/WorkspaceMain.tsx](../../src/modules/project-workspace/WorkspaceMain.tsx) | — |
 | M | [src/modules/quick-settings-panel/QuickSettingsPanelView.tsx](../../src/modules/quick-settings-panel/QuickSettingsPanelView.tsx) | — |
 | A | [src/modules/settings/DefaultDirectorySetting.tsx](../../src/modules/settings/DefaultDirectorySetting.tsx) | — |
 | M | [src/modules/settings/hooks/useSettingsController.ts](../../src/modules/settings/hooks/useSettingsController.ts) | — |
 | M | [src/modules/settings/Settings.tsx](../../src/modules/settings/Settings.tsx) | — |
+| M | [src/modules/settings/SettingsToggle.tsx](../../src/modules/settings/SettingsToggle.tsx) | — |
 | M | [src/modules/settings/tabs/agents-settings/AgentsSettingsTab.tsx](../../src/modules/settings/tabs/agents-settings/AgentsSettingsTab.tsx) | — |
 | M | [src/modules/settings/tabs/agents-settings/sections/AgentCategoryContentSection.tsx](../../src/modules/settings/tabs/agents-settings/sections/AgentCategoryContentSection.tsx) | — |
 | M | [src/modules/settings/tabs/agents-settings/sections/content/PermissionsContent.tsx](../../src/modules/settings/tabs/agents-settings/sections/content/PermissionsContent.tsx) | — |
 | M | [src/modules/settings/tabs/agents-settings/sections/content/ProviderCliVersion.tsx](../../src/modules/settings/tabs/agents-settings/sections/content/ProviderCliVersion.tsx) | — |
 | M | [src/modules/settings/tabs/AppearanceSettingsTab.tsx](../../src/modules/settings/tabs/AppearanceSettingsTab.tsx) | — |
+| A | [src/modules/settings/tabs/ChatFontSettingsRow.tsx](../../src/modules/settings/tabs/ChatFontSettingsRow.tsx) | — |
+| A | [src/modules/settings/tabs/KeepAwakeSettingsCard.tsx](../../src/modules/settings/tabs/KeepAwakeSettingsCard.tsx) | — |
+| M | [src/modules/settings/tabs/NotificationsSettingsTab.tsx](../../src/modules/settings/tabs/NotificationsSettingsTab.tsx) | — |
+| A | [src/modules/settings/tests/chatFontSettingsRow.test.tsx](../../src/modules/settings/tests/chatFontSettingsRow.test.tsx) | — |
 | A | [src/modules/settings/tests/codexPermissionsRuntime.test.tsx](../../src/modules/settings/tests/codexPermissionsRuntime.test.tsx) | — |
 | A | [src/modules/settings/tests/fontSizeControls.test.tsx](../../src/modules/settings/tests/fontSizeControls.test.tsx) | — |
+| A | [src/modules/settings/tests/keepAwakeSettingsCard.test.tsx](../../src/modules/settings/tests/keepAwakeSettingsCard.test.tsx) | — |
 | M | [src/modules/settings/tests/notificationWebhookCard.test.tsx](../../src/modules/settings/tests/notificationWebhookCard.test.tsx) | — |
 | M | [src/modules/shell/utils/socket.ts](../../src/modules/shell/utils/socket.ts) | — |
 | M | [src/modules/sidebar/SidebarCollapsed.tsx](../../src/modules/sidebar/SidebarCollapsed.tsx) | — |
@@ -361,6 +422,7 @@
 | M | [src/modules/sidebar/SidebarHeader.tsx](../../src/modules/sidebar/SidebarHeader.tsx) | — |
 | M | [src/shared/api.ts](../../src/shared/api.ts) | — |
 | M | [src/shared/chatDrafts.ts](../../src/shared/chatDrafts.ts) | — |
+| A | [src/shared/chatFont.ts](../../src/shared/chatFont.ts) | — |
 | M | [src/shared/constants.ts](../../src/shared/constants.ts) | — |
 | M | [src/shared/context/SessionProtectionContext.tsx](../../src/shared/context/SessionProtectionContext.tsx) | — |
 | M | [src/shared/context/UiPreferencesContext.tsx](../../src/shared/context/UiPreferencesContext.tsx) | — |
@@ -370,19 +432,23 @@
 | A | [src/shared/hooks/useFontSizes.ts](../../src/shared/hooks/useFontSizes.ts) | — |
 | M | [src/shared/hooks/useSessionProtection.ts](../../src/shared/hooks/useSessionProtection.ts) | — |
 | M | [src/shared/hooks/useVersionCheck.ts](../../src/shared/hooks/useVersionCheck.ts) | — |
+| A | [src/shared/serverClock.ts](../../src/shared/serverClock.ts) | — |
 | A | [src/shared/tests/adaptivePolling.test.tsx](../../src/shared/tests/adaptivePolling.test.tsx) | — |
 | M | [src/shared/tests/authenticatedFetch.test.ts](../../src/shared/tests/authenticatedFetch.test.ts) | — |
 | M | [src/shared/tests/backgroundSessionActivity.test.tsx](../../src/shared/tests/backgroundSessionActivity.test.tsx) | — |
 | M | [src/shared/tests/chatDrafts.test.ts](../../src/shared/tests/chatDrafts.test.ts) | — |
+| A | [src/shared/tests/chatFont.test.ts](../../src/shared/tests/chatFont.test.ts) | — |
 | A | [src/shared/tests/fontSizes.test.tsx](../../src/shared/tests/fontSizes.test.tsx) | — |
 | M | [src/shared/tests/pageTitle.test.ts](../../src/shared/tests/pageTitle.test.ts) | — |
 | M | [src/shared/tests/readApiJson.test.ts](../../src/shared/tests/readApiJson.test.ts) | — |
+| A | [src/shared/tests/serverClock.test.ts](../../src/shared/tests/serverClock.test.ts) | — |
 | A | [src/shared/tests/snapshotRequests.test.ts](../../src/shared/tests/snapshotRequests.test.ts) | — |
 | A | [src/shared/tests/useVersionCheck.test.tsx](../../src/shared/tests/useVersionCheck.test.tsx) | — |
 | A | [src/shared/tests/versionApi.test.ts](../../src/shared/tests/versionApi.test.ts) | — |
 | M | [src/shared/types.ts](../../src/shared/types.ts) | — |
 | M | [src/shared/userSettings.ts](../../src/shared/userSettings.ts) | — |
 | M | [src/shared/utils.ts](../../src/shared/utils.ts) | — |
+| M | [tailwind.config.js](../../tailwind.config.js) | — |
 | M | [tsconfig.json](../../tsconfig.json) | — |
 | M | [vite.config.js](../../vite.config.js) | — |
 | M | [vitest.setup.ts](../../vitest.setup.ts) | — |

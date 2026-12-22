@@ -21,6 +21,7 @@ import type {
 } from '@/shared/types';
 import { useCodexFastState } from '@/modules/chat/hooks/useCodexFastState';
 import { appendQuoteToDraft, buildQuoteBlock, setPendingQuoteJump } from '@/modules/chat/utils/quoteReply';
+import { useChatFontFamily } from '@/modules/chat/hooks/useChatFontFamily';
 import { useChatProviderState } from '@/modules/chat/hooks/useChatProviderState';
 import { useScheduledMessages } from '@/modules/chat/composer/useScheduledMessages';
 import { useChatSessionState } from '@/modules/chat/hooks/useChatSessionState';
@@ -85,6 +86,7 @@ function ChatInterface({
 }: ChatInterfaceProps) {
   const { tasksEnabled, isTaskMasterInstalled } = useTasksSettings();
   const { subscribe, isConnected } = useWebSocket();
+  useChatFontFamily();
   const { t } = useTranslation('chat');
   const processingSessions = useProcessingSessions();
   const {
@@ -95,8 +97,10 @@ function ChatInterface({
   } = useSessionProtectionActions();
 
   const sessionStore = useSessionStore();
-  const streamTimerRef = useRef<number | null>(null);
-  const accumulatedStreamRef = useRef('');
+  // Streamed text and its pending flush, keyed by session id: several
+  // sessions can be streaming at once and each writes its own transcript row.
+  const streamTimersRef = useRef(new Map<string, number>());
+  const accumulatedStreamsRef = useRef(new Map<string, string>());
   // When each session's `chat.subscribe` was last sent; idle acks older than
   // a later local request are discarded as stale.
   const statusCheckSentAtRef = useRef(new Map<string, number>());
@@ -106,11 +110,11 @@ function ChatInterface({
   const lastSeqRef = useRef(new Map<string, number>());
 
   const resetStreamingState = useCallback(() => {
-    if (streamTimerRef.current) {
-      clearTimeout(streamTimerRef.current);
-      streamTimerRef.current = null;
+    for (const pendingFlush of streamTimersRef.current.values()) {
+      clearTimeout(pendingFlush);
     }
-    accumulatedStreamRef.current = '';
+    streamTimersRef.current.clear();
+    accumulatedStreamsRef.current.clear();
   }, []);
 
   const {
@@ -389,8 +393,8 @@ function ChatInterface({
     setTokenBudget,
     pendingPermissionRequests,
     setPendingPermissionRequests,
-    streamTimerRef,
-    accumulatedStreamRef,
+    streamTimersRef,
+    accumulatedStreamsRef,
     lastSeqRef,
     statusCheckSentAtRef,
     onSessionProcessing,

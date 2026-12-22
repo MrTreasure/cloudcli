@@ -1,6 +1,6 @@
 # NAS 分支完整提交记录（自动生成）
 
-官方基线：`v1.37.13` (`5223ff3b33912658a9a379082f6acdcdef07b33e`)。历史覆盖至生成时的 HEAD：`7d3e0a6a72edc92cd1102533d2a6be8a12fe28d1`。
+官方基线：`v1.37.13` (`5223ff3b33912658a9a379082f6acdcdef07b33e`)。历史覆盖至生成时的 HEAD：`2a1888603ca2d6b3d44aafef7c27f476b91fd367`。
 
 功能说明和回退依赖见 [维护指南](README.md)，完整净差异见 [文件索引](file-index.md)。不要手动编辑本文件。
 
@@ -10,15 +10,118 @@
 
 | 状态 | 文件 | 原路径 |
 | --- | --- | --- |
+| M | [.env.example](../../.env.example) | — |
+| M | [.oxlintrc.json](../../.oxlintrc.json) | — |
+| M | [CHANGELOG.md](../../CHANGELOG.md) | — |
+| M | [README.md](../../README.md) | — |
 | M | [docs/nas/README.md](../../docs/nas/README.md) | — |
-| M | [server/modules/providers/list/codex/codex-sessions.provider.ts](../../server/modules/providers/list/codex/codex-sessions.provider.ts) | — |
-| M | [server/modules/providers/services/session-history-cache.service.ts](../../server/modules/providers/services/session-history-cache.service.ts) | — |
+| M | [docs/nas/upstream-sync-policy.md](../../docs/nas/upstream-sync-policy.md) | — |
+| M | [docs/nginx-subpath-template.conf](../../docs/nginx-subpath-template.conf) | — |
+| M | [electron/desktopWindow.js](../../electron/desktopWindow.js) | — |
+| A | [electron/desktopWindow.test.js](../../electron/desktopWindow.test.js) | — |
+| M | [electron/launcher/launcher.css](../../electron/launcher/launcher.css) | — |
+| M | [electron/launcher/launcher.js](../../electron/launcher/launcher.js) | — |
+| M | [electron/main.js](../../electron/main.js) | — |
+| M | [electron/preload.cjs](../../electron/preload.cjs) | — |
+| A | [electron/preload.test.js](../../electron/preload.test.js) | — |
+| A | [electron/servers.js](../../electron/servers.js) | — |
+| A | [electron/servers.test.js](../../electron/servers.test.js) | — |
+| M | [electron/tabs.js](../../electron/tabs.js) | — |
+| A | [electron/tabs.test.js](../../electron/tabs.test.js) | — |
+| M | [electron/viewHost.js](../../electron/viewHost.js) | — |
+| A | [electron/viewHost.test.js](../../electron/viewHost.test.js) | — |
+| M | [package.json](../../package.json) | — |
+| M | [server/index.ts](../../server/index.ts) | — |
+| M | [server/modules/cli/cli.service.ts](../../server/modules/cli/cli.service.ts) | — |
+| M | [server/modules/cli/tests/cli.service.test.ts](../../server/modules/cli/tests/cli.service.test.ts) | — |
+| M | [server/modules/database/migrations.ts](../../server/modules/database/migrations.ts) | — |
+| M | [server/modules/database/repositories/sessions.db.ts](../../server/modules/database/repositories/sessions.db.ts) | — |
+| M | [server/modules/database/schema.ts](../../server/modules/database/schema.ts) | — |
+| M | [server/modules/database/tests/sessions.db.integration.test.ts](../../server/modules/database/tests/sessions.db.integration.test.ts) | — |
+| M | [server/modules/file-tree/file-tree.module.ts](../../server/modules/file-tree/file-tree.module.ts) | — |
+| M | [server/modules/file-tree/file-tree.routes.ts](../../server/modules/file-tree/file-tree.routes.ts) | — |
+| M | [server/modules/file-tree/tests/file-tree.routes.test.ts](../../server/modules/file-tree/tests/file-tree.routes.test.ts) | — |
+| A | [server/modules/file-tree/tests/file-tree.upload-limits.test.ts](../../server/modules/file-tree/tests/file-tree.upload-limits.test.ts) | — |
+| M | [server/modules/notifications/services/notification-orchestrator.service.js](../../server/modules/notifications/services/notification-orchestrator.service.js) | — |
+| M | [server/modules/providers/list/claude/claude-session-synchronizer.provider.ts](../../server/modules/providers/list/claude/claude-session-synchronizer.provider.ts) | — |
+| M | [server/modules/providers/list/cursor/cursor-runtime.provider.js](../../server/modules/providers/list/cursor/cursor-runtime.provider.js) | — |
+| M | [server/modules/providers/provider.routes.ts](../../server/modules/providers/provider.routes.ts) | — |
+| M | [server/modules/providers/services/provider-runtime.service.ts](../../server/modules/providers/services/provider-runtime.service.ts) | — |
 | M | [server/modules/providers/services/sessions.service.ts](../../server/modules/providers/services/sessions.service.ts) | — |
+| M | [server/modules/providers/tests/claude-sessions.test.ts](../../server/modules/providers/tests/claude-sessions.test.ts) | — |
+| A | [server/modules/providers/tests/cursor-message-boundary.test.ts](../../server/modules/providers/tests/cursor-message-boundary.test.ts) | — |
+| M | [server/modules/providers/tests/provider-runtime.service.test.ts](../../server/modules/providers/tests/provider-runtime.service.test.ts) | — |
+| M | [server/modules/providers/tests/provider-token-usage.service.test.ts](../../server/modules/providers/tests/provider-token-usage.service.test.ts) | — |
 | M | [server/modules/providers/tests/provider.routes.test.ts](../../server/modules/providers/tests/provider.routes.test.ts) | — |
+| M | [server/modules/system/index.ts](../../server/modules/system/index.ts) | — |
+| A | [server/modules/system/keep-awake.service.ts](../../server/modules/system/keep-awake.service.ts) | — |
+| M | [server/modules/system/system.module.ts](../../server/modules/system/system.module.ts) | — |
+| M | [server/modules/system/system.routes.ts](../../server/modules/system/system.routes.ts) | — |
+| A | [server/modules/system/tests/keep-awake.integration.test.ts](../../server/modules/system/tests/keep-awake.integration.test.ts) | — |
+| A | [server/modules/system/tests/keep-awake.routes.test.ts](../../server/modules/system/tests/keep-awake.routes.test.ts) | — |
+| A | [server/modules/system/tests/keep-awake.service.test.ts](../../server/modules/system/tests/keep-awake.service.test.ts) | — |
+| M | [server/modules/websocket/services/chat-websocket.service.ts](../../server/modules/websocket/services/chat-websocket.service.ts) | — |
+| A | [server/modules/websocket/tests/chat-missing-project-folder.test.ts](../../server/modules/websocket/tests/chat-missing-project-folder.test.ts) | — |
+| A | [server/shared/tests/upload-max-file-size.test.ts](../../server/shared/tests/upload-max-file-size.test.ts) | — |
+| M | [server/shared/utils.ts](../../server/shared/utils.ts) | — |
+| M | [src/modules/chat/ChatInterface.tsx](../../src/modules/chat/ChatInterface.tsx) | — |
+| M | [src/modules/chat/export/buildTranscriptHtml.tsx](../../src/modules/chat/export/buildTranscriptHtml.tsx) | — |
+| A | [src/modules/chat/hooks/useChatFontFamily.ts](../../src/modules/chat/hooks/useChatFontFamily.ts) | — |
+| M | [src/modules/chat/hooks/useChatRealtimeHandlers.ts](../../src/modules/chat/hooks/useChatRealtimeHandlers.ts) | — |
+| M | [src/modules/chat/hooks/useChatSessionState.ts](../../src/modules/chat/hooks/useChatSessionState.ts) | — |
+| M | [src/modules/chat/hooks/useSessionStore.ts](../../src/modules/chat/hooks/useSessionStore.ts) | — |
+| M | [src/modules/chat/modals/ModelLibraryPanel.tsx](../../src/modules/chat/modals/ModelLibraryPanel.tsx) | — |
+| M | [src/modules/chat/tests/backgroundWorkAfterComplete.test.tsx](../../src/modules/chat/tests/backgroundWorkAfterComplete.test.tsx) | — |
+| A | [src/modules/chat/tests/chatFontFamily.test.tsx](../../src/modules/chat/tests/chatFontFamily.test.tsx) | — |
+| A | [src/modules/chat/tests/clockSkewUserEcho.test.tsx](../../src/modules/chat/tests/clockSkewUserEcho.test.tsx) | — |
+| M | [src/modules/chat/tests/customModelEffort.test.tsx](../../src/modules/chat/tests/customModelEffort.test.tsx) | — |
+| M | [src/modules/chat/tests/permissionPromptReplay.test.tsx](../../src/modules/chat/tests/permissionPromptReplay.test.tsx) | — |
+| M | [src/modules/chat/tests/scheduledMessagesLiveUpdates.test.tsx](../../src/modules/chat/tests/scheduledMessagesLiveUpdates.test.tsx) | — |
+| M | [src/modules/chat/tests/sessionNameSpeech.test.tsx](../../src/modules/chat/tests/sessionNameSpeech.test.tsx) | — |
+| M | [src/modules/chat/tests/sideQuestionRealtime.test.tsx](../../src/modules/chat/tests/sideQuestionRealtime.test.tsx) | — |
+| A | [src/modules/chat/tests/streamingMessageBoundary.test.tsx](../../src/modules/chat/tests/streamingMessageBoundary.test.tsx) | — |
+| M | [src/modules/chat/tests/tokenBudgetSessionScope.test.tsx](../../src/modules/chat/tests/tokenBudgetSessionScope.test.tsx) | — |
+| M | [src/modules/chat/tests/transcriptExport.test.tsx](../../src/modules/chat/tests/transcriptExport.test.tsx) | — |
+| M | [src/modules/chat/tests/transcriptScrollOwnership.test.tsx](../../src/modules/chat/tests/transcriptScrollOwnership.test.tsx) | — |
+| M | [src/modules/chat/tools/ToolErrorDisplay.tsx](../../src/modules/chat/tools/ToolErrorDisplay.tsx) | — |
 | M | [src/modules/chat/transcript/MessageComponent.tsx](../../src/modules/chat/transcript/MessageComponent.tsx) | — |
-| M | [src/modules/i18n/locales/en/chat.json](../../src/modules/i18n/locales/en/chat.json) | — |
-| M | [src/modules/i18n/locales/zh-CN/chat.json](../../src/modules/i18n/locales/zh-CN/chat.json) | — |
-| M | [src/modules/i18n/locales/zh-TW/chat.json](../../src/modules/i18n/locales/zh-TW/chat.json) | — |
+| M | [src/modules/file-tree/FileTree.tsx](../../src/modules/file-tree/FileTree.tsx) | — |
+| M | [src/modules/file-tree/FileTreeHeader.tsx](../../src/modules/file-tree/FileTreeHeader.tsx) | — |
+| M | [src/modules/file-tree/hooks/useFileTreeUpload.ts](../../src/modules/file-tree/hooks/useFileTreeUpload.ts) | — |
+| A | [src/modules/file-tree/tests/uploadButtonLabel.test.tsx](../../src/modules/file-tree/tests/uploadButtonLabel.test.tsx) | — |
+| A | [src/modules/file-tree/tests/uploadLimits.test.ts](../../src/modules/file-tree/tests/uploadLimits.test.ts) | — |
+| M | [src/modules/i18n/locales/cs/settings.json](../../src/modules/i18n/locales/cs/settings.json) | — |
+| M | [src/modules/i18n/locales/de/settings.json](../../src/modules/i18n/locales/de/settings.json) | — |
+| M | [src/modules/i18n/locales/en/settings.json](../../src/modules/i18n/locales/en/settings.json) | — |
+| M | [src/modules/i18n/locales/es/settings.json](../../src/modules/i18n/locales/es/settings.json) | — |
+| M | [src/modules/i18n/locales/fr/settings.json](../../src/modules/i18n/locales/fr/settings.json) | — |
+| M | [src/modules/i18n/locales/he/settings.json](../../src/modules/i18n/locales/he/settings.json) | — |
+| M | [src/modules/i18n/locales/id/settings.json](../../src/modules/i18n/locales/id/settings.json) | — |
+| M | [src/modules/i18n/locales/it/settings.json](../../src/modules/i18n/locales/it/settings.json) | — |
+| M | [src/modules/i18n/locales/ja/settings.json](../../src/modules/i18n/locales/ja/settings.json) | — |
+| M | [src/modules/i18n/locales/ko/settings.json](../../src/modules/i18n/locales/ko/settings.json) | — |
+| M | [src/modules/i18n/locales/pt-BR/settings.json](../../src/modules/i18n/locales/pt-BR/settings.json) | — |
+| M | [src/modules/i18n/locales/ru/settings.json](../../src/modules/i18n/locales/ru/settings.json) | — |
+| M | [src/modules/i18n/locales/tr/settings.json](../../src/modules/i18n/locales/tr/settings.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/settings.json](../../src/modules/i18n/locales/zh-CN/settings.json) | — |
+| M | [src/modules/i18n/locales/zh-TW/settings.json](../../src/modules/i18n/locales/zh-TW/settings.json) | — |
+| M | [src/modules/project-workspace/hooks/useVisualViewportKeyboardOffset.ts](../../src/modules/project-workspace/hooks/useVisualViewportKeyboardOffset.ts) | — |
+| A | [src/modules/project-workspace/tests/visualViewportKeyboardOffset.test.tsx](../../src/modules/project-workspace/tests/visualViewportKeyboardOffset.test.tsx) | — |
+| M | [src/modules/settings/SettingsToggle.tsx](../../src/modules/settings/SettingsToggle.tsx) | — |
+| M | [src/modules/settings/tabs/AppearanceSettingsTab.tsx](../../src/modules/settings/tabs/AppearanceSettingsTab.tsx) | — |
+| A | [src/modules/settings/tabs/ChatFontSettingsRow.tsx](../../src/modules/settings/tabs/ChatFontSettingsRow.tsx) | — |
+| A | [src/modules/settings/tabs/KeepAwakeSettingsCard.tsx](../../src/modules/settings/tabs/KeepAwakeSettingsCard.tsx) | — |
+| M | [src/modules/settings/tabs/NotificationsSettingsTab.tsx](../../src/modules/settings/tabs/NotificationsSettingsTab.tsx) | — |
+| A | [src/modules/settings/tests/chatFontSettingsRow.test.tsx](../../src/modules/settings/tests/chatFontSettingsRow.test.tsx) | — |
+| A | [src/modules/settings/tests/keepAwakeSettingsCard.test.tsx](../../src/modules/settings/tests/keepAwakeSettingsCard.test.tsx) | — |
+| M | [src/shared/api.ts](../../src/shared/api.ts) | — |
+| A | [src/shared/chatFont.ts](../../src/shared/chatFont.ts) | — |
+| M | [src/shared/constants.ts](../../src/shared/constants.ts) | — |
+| A | [src/shared/serverClock.ts](../../src/shared/serverClock.ts) | — |
+| A | [src/shared/tests/chatFont.test.ts](../../src/shared/tests/chatFont.test.ts) | — |
+| A | [src/shared/tests/serverClock.test.ts](../../src/shared/tests/serverClock.test.ts) | — |
+| M | [src/shared/userSettings.ts](../../src/shared/userSettings.ts) | — |
+| M | [tailwind.config.js](../../tailwind.config.js) | — |
 
 ## NAS 主线提交
 
@@ -4043,6 +4146,23 @@
   - `docs/nas/commit-log.md`
   - `docs/nas/file-index.md`
   - `docs/nas/upstream-base.txt`
+
+### 2a188860 · 2026-12-22 · fix(codex): load available messages when retained history is missing
+
+- 完整提交：`2a1888603ca2d6b3d44aafef7c27f476b91fd367`
+- 相对第一父提交涉及文件：
+
+  - `docs/nas/README.md`
+  - `docs/nas/commit-log.md`
+  - `docs/nas/file-index.md`
+  - `server/modules/providers/list/codex/codex-sessions.provider.ts`
+  - `server/modules/providers/services/session-history-cache.service.ts`
+  - `server/modules/providers/services/sessions.service.ts`
+  - `server/modules/providers/tests/provider.routes.test.ts`
+  - `src/modules/chat/transcript/MessageComponent.tsx`
+  - `src/modules/i18n/locales/en/chat.json`
+  - `src/modules/i18n/locales/zh-CN/chat.json`
+  - `src/modules/i18n/locales/zh-TW/chat.json`
 
 ## 从 PR / 其他分支合入的提交
 

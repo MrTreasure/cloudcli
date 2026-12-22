@@ -30,6 +30,8 @@ export type UserPreferences = {
   selectedProvider: string;
   /** Folder picker start location for this account on the connected server. */
   defaultDirectory: string;
+  /** The font names the user typed for chat messages; empty means the default. */
+  chatFontFamily: string;
 };
 
 export type UserPreferenceKey = keyof UserPreferences;
@@ -70,6 +72,8 @@ const LEGACY_STORAGE_KEYS: Record<UserPreferenceKey, string> = {
   uiPreferences: 'uiPreferences',
   selectedProvider: 'selected-provider',
   defaultDirectory: '',
+  // Unused: this preference was never kept in localStorage.
+  chatFontFamily: '',
 };
 
 const PREFERENCE_KEYS = Object.keys(LEGACY_STORAGE_KEYS) as UserPreferenceKey[];
