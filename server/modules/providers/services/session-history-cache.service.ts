@@ -3,12 +3,14 @@ import { performance } from 'node:perf_hooks';
 
 import type { FetchHistoryResult } from '@/shared/types.js';
 
-type Identity = { transcriptPath: string; mtimeMs: number; size: number; ino: number; dev: number; ctimeMs: number };
+type FileIdentity = { transcriptPath: string; mtimeMs: number; size: number; ino: number; dev: number; ctimeMs: number };
+type Identity = { current: FileIdentity; retained: Array<{ path: string; file: FileIdentity | null }> };
 type CacheEntry = { identity: Identity; full: FetchHistoryResult; cost: number; touchedAt: number };
 type PendingLoad = { identity: Identity; promise: Promise<FetchHistoryResult> };
 type GetFullHistoryArgs = {
   sessionId: string;
   transcriptPath: string | null | undefined;
+  retainedPaths?: string[];
   loadFull: () => Promise<FetchHistoryResult>;
 };
 const MAX_ESTIMATED_HEAP_BYTES = 128 * 1024 * 1024;
@@ -37,15 +39,28 @@ function estimatedHeapBytes(value: unknown, ceiling: number): number {
   }
   return bytes;
 }
-function sameIdentity(a: Identity, b: Identity): boolean {
+function sameFile(a: FileIdentity | null, b: FileIdentity | null): boolean {
+  if (!a || !b) return a === b;
   return a.transcriptPath === b.transcriptPath && a.mtimeMs === b.mtimeMs && a.size === b.size
     && a.ino === b.ino && a.dev === b.dev && a.ctimeMs === b.ctimeMs;
 }
-async function identify(transcriptPath: string): Promise<Identity | null> {
+function sameIdentity(a: Identity, b: Identity): boolean {
+  return sameFile(a.current, b.current) && a.retained.length === b.retained.length
+    && a.retained.every(({ path, file }, index) => path === b.retained[index].path && sameFile(file, b.retained[index].file));
+}
+async function identifyFile(transcriptPath: string): Promise<FileIdentity | null> {
   try {
     const stat = await fsp.stat(transcriptPath);
     return stat.isFile() ? { transcriptPath, size: stat.size, mtimeMs: stat.mtimeMs, ctimeMs: stat.ctimeMs, ino: stat.ino, dev: stat.dev } : null;
   } catch { return null; }
+}
+
+async function identify(transcriptPath: string, retainedPaths: string[]): Promise<Identity | null> {
+  const current = await identifyFile(transcriptPath);
+  if (!current) return null;
+  // Recover a missing segment even when the active transcript hasn't changed.
+  const retained = await Promise.all(retainedPaths.map(async path => ({ path, file: await identifyFile(path) })));
+  return { current, retained };
 }
 
 /** Sessions service caches normalized transcripts; tests and diagnostics inspect aggregate costs only. */
@@ -84,9 +99,9 @@ export function createSessionHistoryCache(
   }
 
   return {
-    async getFullHistory({ sessionId, transcriptPath, loadFull }: GetFullHistoryArgs): Promise<FetchHistoryResult | null> {
+    async getFullHistory({ sessionId, transcriptPath, retainedPaths = [], loadFull }: GetFullHistoryArgs): Promise<FetchHistoryResult | null> {
       if (!transcriptPath) return null;
-      const identity = await identify(transcriptPath);
+      const identity = await identify(transcriptPath, retainedPaths);
       if (!identity) { entries.delete(sessionId); pendingLoads.delete(sessionId); prune(); return null; }
       prune();
       const cached = entries.get(sessionId);
@@ -106,7 +121,7 @@ export function createSessionHistoryCache(
       misses += 1;
       const record: PendingLoad = { identity, promise: Promise.resolve(null as unknown as FetchHistoryResult) };
       record.promise = Promise.resolve().then(loadFull).then(async full => {
-        const after = await identify(transcriptPath);
+        const after = await identify(transcriptPath, retainedPaths);
         // Invalidation, replacement, a new load or a growing live transcript
         // must never let an older parse re-populate the cache.
         if (pendingLoads.get(sessionId) === record && after && sameIdentity(identity, after)) {

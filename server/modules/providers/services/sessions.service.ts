@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 
-import { projectsDb, sessionPinsDb, sessionsDb } from '@/modules/database/index.js';
+import { codexContextDb, projectsDb, sessionPinsDb, sessionsDb } from '@/modules/database/index.js';
 import { broadcastSessionUpserted, chatRunRegistry } from '@/modules/websocket/index.js';
 import { providerRegistry } from '@/modules/providers/provider.registry.js';
 import { readCodexContextLimits } from '@/modules/providers/services/codex-context-limits.service.js';
@@ -247,6 +247,7 @@ async function readCurrentContextHistory(
   const fullHistory = await sessionHistoryCache.getFullHistory({
     sessionId,
     transcriptPath,
+    retainedPaths: provider === 'codex' ? codexContextDb.get(sessionId)?.segments.map(segment => segment.path) : undefined,
     loadFull: () => providerSessions.fetchHistory(sessionId, {
       limit: null,
       offset: 0,

@@ -30,6 +30,7 @@ import {
 } from '@/shared/utils.js';
 
 const PROVIDER = 'codex';
+const UNAVAILABLE_RETAINED_HISTORY_ERRORS = new Set(['ENOENT', 'ENOTDIR', 'EACCES', 'EPERM', 'EISDIR', 'EIO', 'ESTALE']);
 
 /**
  * How far up the `~/.codex/sessions/<year>/<month>/<day>` tree a subagent
@@ -2091,7 +2092,7 @@ export class CodexSessionsProvider implements IProviderSessions {
         provider: PROVIDER,
         kind: 'task_notification',
         summary: raw.content,
-        status: 'info',
+        status: raw.historyGap ? 'history_unavailable' : 'info',
       })];
     }
 
@@ -2554,27 +2555,48 @@ export class CodexSessionsProvider implements IProviderSessions {
     let result: CodexHistoryResult;
     try {
       result = await getCodexSessionMessages(sessionId);
-      const segments = codexContextDb.get(sessionId)?.segments ?? [];
-      if (segments.length > 0) {
-        const earlier: AnyRecord[] = [];
-        for (const segment of segments) {
-          let history: CodexHistoryResult;
-          try { history = await getCodexSessionMessages(sessionId, segment.path); }
-          catch { throw new AppError('A retained Codex history segment is unavailable; the current conversation was not erased.', { code: 'CODEX_HISTORY_SOURCE_MISSING', statusCode: 409 }); }
-          // Old turns stay visible but cannot be edited against the new native thread.
-          earlier.push(...history.messages.map(message => { const copy = { ...message }; delete copy.turnId; return copy; }));
-        }
-        result.messages = [...earlier, ...result.messages].filter(message =>
-          !String(message.content ?? message.message?.content ?? '').startsWith('[CloudCLI context cleared]'));
-      }
     } catch (error) {
-      // A broken inherited snapshot must not masquerade as an empty thread.
+      // A broken snapshot inherited by the current native thread still fails visibly.
       if (error instanceof AppError && error.code.startsWith('CODEX_HISTORY_SOURCE_')) {
         throw error;
       }
       const message = error instanceof Error ? error.message : String(error);
       console.warn(`[CodexProvider] Failed to load session ${sessionId}:`, message);
       return { messages: [], total: 0, hasMore: false, offset: 0, limit: null };
+    }
+
+    const segments = codexContextDb.get(sessionId)?.segments ?? [];
+    if (segments.length > 0) {
+      const earlier: AnyRecord[] = [];
+      for (const [index, segment] of segments.entries()) {
+        let history: CodexHistoryResult;
+        try {
+          history = await getCodexSessionMessages(sessionId, segment.path);
+        } catch (error) {
+          const code = (error as NodeJS.ErrnoException | undefined)?.code ?? '';
+          if (!UNAVAILABLE_RETAINED_HISTORY_ERRORS.has(code) && !code.startsWith('CODEX_HISTORY_SOURCE_')) throw error;
+          // A previous context is independent of the current thread. Mark
+          // the gap without leaking a path or blocking history recovery.
+          earlier.push({
+            type: 'status_note', uuid: `codex-retained-history-gap:${sessionId}:${index}`,
+            historyGap: true,
+            content: 'An earlier history segment is unavailable. The current conversation is still available.',
+          });
+          continue;
+        }
+        // Old turns stay visible but cannot be edited against the new native thread.
+        earlier.push(...history.messages.map(message => { const copy = { ...message }; delete copy.turnId; return copy; }));
+      }
+      result.messages = [...earlier, ...result.messages].filter(message =>
+        !String(message.content ?? message.message?.content ?? '').startsWith('[CloudCLI context cleared]'));
+      // Place each gap beside the next readable row in clients that merge
+      // history by time. Use the last known time if the gap ends the list.
+      let nextTimestamp = readNonEmptyString(result.messages.at(-1)?.timestamp) ?? new Date(0).toISOString();
+      for (let index = result.messages.length - 1; index >= 0; index--) {
+        const row = result.messages[index];
+        if (row.historyGap) row.timestamp = nextTimestamp;
+        else nextTimestamp = readNonEmptyString(row.timestamp) ?? nextTimestamp;
+      }
     }
 
     const normalized: NormalizedMessage[] = [];

@@ -1,6 +1,6 @@
 # NAS 分支完整提交记录（自动生成）
 
-官方基线：`v1.37.13` (`5223ff3b33912658a9a379082f6acdcdef07b33e`)。历史覆盖至生成时的 HEAD：`73523d4fbd32bf4c6add7b9edf7ddb756ccb99b9`。
+官方基线：`v1.37.13` (`5223ff3b33912658a9a379082f6acdcdef07b33e`)。历史覆盖至生成时的 HEAD：`7d3e0a6a72edc92cd1102533d2a6be8a12fe28d1`。
 
 功能说明和回退依赖见 [维护指南](README.md)，完整净差异见 [文件索引](file-index.md)。不要手动编辑本文件。
 
@@ -10,7 +10,15 @@
 
 | 状态 | 文件 | 原路径 |
 | --- | --- | --- |
-| M | [docs/nas/upstream-base.txt](../../docs/nas/upstream-base.txt) | — |
+| M | [docs/nas/README.md](../../docs/nas/README.md) | — |
+| M | [server/modules/providers/list/codex/codex-sessions.provider.ts](../../server/modules/providers/list/codex/codex-sessions.provider.ts) | — |
+| M | [server/modules/providers/services/session-history-cache.service.ts](../../server/modules/providers/services/session-history-cache.service.ts) | — |
+| M | [server/modules/providers/services/sessions.service.ts](../../server/modules/providers/services/sessions.service.ts) | — |
+| M | [server/modules/providers/tests/provider.routes.test.ts](../../server/modules/providers/tests/provider.routes.test.ts) | — |
+| M | [src/modules/chat/transcript/MessageComponent.tsx](../../src/modules/chat/transcript/MessageComponent.tsx) | — |
+| M | [src/modules/i18n/locales/en/chat.json](../../src/modules/i18n/locales/en/chat.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/chat.json](../../src/modules/i18n/locales/zh-CN/chat.json) | — |
+| M | [src/modules/i18n/locales/zh-TW/chat.json](../../src/modules/i18n/locales/zh-TW/chat.json) | — |
 
 ## NAS 主线提交
 
@@ -4026,6 +4034,15 @@
   - `tsconfig.json`
   - `vite.config.js`
   - `vitest.setup.ts`
+
+### 7d3e0a6a · 2026-12-11 · docs: record verified v1.37.13 upstream baseline
+
+- 完整提交：`7d3e0a6a72edc92cd1102533d2a6be8a12fe28d1`
+- 相对第一父提交涉及文件：
+
+  - `docs/nas/commit-log.md`
+  - `docs/nas/file-index.md`
+  - `docs/nas/upstream-base.txt`
 
 ## 从 PR / 其他分支合入的提交
 

@@ -418,6 +418,7 @@
     "bedrockModelsHint": "由 Amazon Bedrock 提供，僅供檢視"
   },
   "misc": {
+    "retainedHistoryUnavailable": "此處有一段舊記錄無法讀取，目前的對話仍可查看。",
     "contextOccupancy": "上下文佔用：{{percentage}}",
     "contextUsed": "已使用上下文",
     "contextMaximum": "可用上下文上限",

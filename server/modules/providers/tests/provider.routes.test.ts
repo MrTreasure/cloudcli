@@ -8,12 +8,13 @@ import test from 'node:test';
 
 import express, { type NextFunction, type Request, type Response } from 'express';
 
-import { closeConnection, initializeDatabase, sessionsDb } from '@/modules/database/index.js';
+import { closeConnection, codexContextDb, initializeDatabase, sessionsDb } from '@/modules/database/index.js';
 import providerRouter from '@/modules/providers/provider.routes.js';
+import { codexImageContextService } from '@/modules/providers/services/codex-image-context.service.js';
 import { providerRuntimeService } from '@/modules/providers/services/provider-runtime.service.js';
 import { providerRegistry } from '@/modules/providers/provider.registry.js';
 import type { IProvider, IProviderRuntime } from '@/shared/interfaces.js';
-import type { BackgroundTaskSummary, ProviderSteerInput, WorkflowAgentActivity } from '@/shared/types.js';
+import type { BackgroundTaskSummary, FetchHistoryResult, ProviderSteerInput, WorkflowAgentActivity } from '@/shared/types.js';
 import { AppError, IS_PLATFORM } from '@/shared/utils.js';
 
 async function withProviderServer(
@@ -79,6 +80,53 @@ test('session creation route names a CloudCLI session from the initial message',
       sessionsDb.getSessionById(payload.data.sessionId)?.custom_name,
       'abcd efg hij klm',
     );
+  });
+});
+
+test('Codex history can refill recent replies after an older context file goes missing', async () => {
+  await withProviderServer(async (baseUrl, workspacePath) => {
+    await mkdir(workspacePath);
+    const current = path.join(workspacePath, 'current.jsonl');
+    const first = path.join(workspacePath, 'first.jsonl');
+    const missing = path.join(workspacePath, 'missing.jsonl');
+    const latest = path.join(workspacePath, 'later.jsonl');
+    const writeReply = (file: string, text: string) => writeFile(file, JSON.stringify({
+      type: 'response_item', timestamp: '2026-12-15T09:30:00.000Z',
+      payload: { type: 'message', role: 'assistant', content: [{ type: 'output_text', text }] },
+    }) + '\n');
+    await writeReply(first, 'first context');
+    await writeReply(latest, 'later context');
+    await writeReply(current, 'completed while offline');
+    const id = 'history-reconnect';
+    sessionsDb.createSession(id, 'codex', workspacePath, 'current', undefined, undefined, current);
+    const state = codexImageContextService.snapshot(id);
+    state.segments = [first, missing, latest].map((file, index) => ({
+      threadId: `older-${index}`, path: file, reason: 'clear',
+    }));
+    codexContextDb.save(id, state);
+
+    async function page(query: string) {
+      const response = await fetch(`${baseUrl}/api/providers/sessions/${id}/messages${query}`);
+      assert.equal(response.status, 200);
+      const body = await response.json() as { data: FetchHistoryResult };
+      return body.data;
+    }
+
+    const tail = await page('?limit=1');
+    assert.deepEqual(tail.messages.map(row => row.content), ['completed while offline']);
+    assert.equal(tail.total, 4);
+    assert.equal(tail.hasMore, true);
+    const older = await page('?limit=3&offset=1');
+    assert.deepEqual(older.messages.map(row => row.content ?? row.status), ['first context', 'history_unavailable', 'later context']);
+    assert.equal(older.messages[1].kind, 'task_notification');
+    assert.ok(!JSON.stringify(older.messages).includes(missing), 'the warning does not expose a filesystem path');
+    assert.deepEqual(codexContextDb.get(id)?.segments, state.segments);
+
+    await writeReply(missing, 'restored old context');
+    assert.deepEqual((await page('')).messages.map(row => row.content),
+      ['first context', 'restored old context', 'later context', 'completed while offline']);
+    await rm(missing);
+    assert.equal((await page('')).messages[1].id, older.messages[1].id, 'the gap reappears even with an unchanged active file');
   });
 });
 
