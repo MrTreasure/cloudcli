@@ -1,6 +1,6 @@
 # NAS 分支完整提交记录（自动生成）
 
-官方基线：`v1.37.14` (`10e5e4cd084a179674afb37062d10df43c4a4176`)。历史覆盖至生成时的 HEAD：`f07dc545949f507c8851cdfdc70b4d2eeb6ab74d`。
+官方基线：`v1.37.14` (`10e5e4cd084a179674afb37062d10df43c4a4176`)。历史覆盖至生成时的 HEAD：`d09bae832c51a82864399fccc37196e2b4f55344`。
 
 功能说明和回退依赖见 [维护指南](README.md)，完整净差异见 [文件索引](file-index.md)。不要手动编辑本文件。
 
@@ -10,7 +10,93 @@
 
 | 状态 | 文件 | 原路径 |
 | --- | --- | --- |
-| M | [docs/nas/upstream-base.txt](../../docs/nas/upstream-base.txt) | — |
+| M | [.oxlintrc.json](../../.oxlintrc.json) | — |
+| M | [CHANGELOG.md](../../CHANGELOG.md) | — |
+| M | [docs/nas/README.md](../../docs/nas/README.md) | — |
+| M | [docs/nas/upstream-sync-policy.md](../../docs/nas/upstream-sync-policy.md) | — |
+| M | [package.json](../../package.json) | — |
+| A | [public/screenshots/desktop-git.png](../../public/screenshots/desktop-git.png) | — |
+| M | [public/screenshots/desktop-main.png](../../public/screenshots/desktop-main.png) | — |
+| M | [public/screenshots/mobile-chat.png](../../public/screenshots/mobile-chat.png) | — |
+| M | [server/modules/agent/agent.routes.ts](../../server/modules/agent/agent.routes.ts) | — |
+| A | [server/modules/providers/list/claude/claude-configured-model.provider.ts](../../server/modules/providers/list/claude/claude-configured-model.provider.ts) | — |
+| M | [server/modules/providers/list/claude/claude-models.provider.ts](../../server/modules/providers/list/claude/claude-models.provider.ts) | — |
+| M | [server/modules/providers/list/claude/claude-runtime.provider.ts](../../server/modules/providers/list/claude/claude-runtime.provider.ts) | — |
+| M | [server/modules/providers/list/claude/claude-session-synchronizer.provider.ts](../../server/modules/providers/list/claude/claude-session-synchronizer.provider.ts) | — |
+| M | [server/modules/providers/list/claude/claude-sessions.provider.ts](../../server/modules/providers/list/claude/claude-sessions.provider.ts) | — |
+| M | [server/modules/providers/list/claude/claude-side-question.provider.ts](../../server/modules/providers/list/claude/claude-side-question.provider.ts) | — |
+| M | [server/modules/providers/list/codex/codex-sessions.provider.ts](../../server/modules/providers/list/codex/codex-sessions.provider.ts) | — |
+| A | [server/modules/providers/services/claude-model-restrictions.service.ts](../../server/modules/providers/services/claude-model-restrictions.service.ts) | — |
+| A | [server/modules/providers/services/claude-settings-file.service.ts](../../server/modules/providers/services/claude-settings-file.service.ts) | — |
+| M | [server/modules/providers/services/claude-settings-permissions.service.ts](../../server/modules/providers/services/claude-settings-permissions.service.ts) | — |
+| M | [server/modules/providers/services/provider-models.service.ts](../../server/modules/providers/services/provider-models.service.ts) | — |
+| M | [server/modules/providers/services/session-conversations-search.service.ts](../../server/modules/providers/services/session-conversations-search.service.ts) | — |
+| M | [server/modules/providers/services/sessions.service.ts](../../server/modules/providers/services/sessions.service.ts) | — |
+| M | [server/modules/providers/tests/bedrock-model-catalogs.test.ts](../../server/modules/providers/tests/bedrock-model-catalogs.test.ts) | — |
+| A | [server/modules/providers/tests/claude-configured-model.test.ts](../../server/modules/providers/tests/claude-configured-model.test.ts) | — |
+| A | [server/modules/providers/tests/claude-model-restrictions.test.ts](../../server/modules/providers/tests/claude-model-restrictions.test.ts) | — |
+| M | [server/modules/providers/tests/claude-models.test.ts](../../server/modules/providers/tests/claude-models.test.ts) | — |
+| A | [server/modules/providers/tests/claude-session-activity-time.test.ts](../../server/modules/providers/tests/claude-session-activity-time.test.ts) | — |
+| M | [server/modules/providers/tests/claude-sessions.test.ts](../../server/modules/providers/tests/claude-sessions.test.ts) | — |
+| M | [server/modules/providers/tests/claude-side-question.test.ts](../../server/modules/providers/tests/claude-side-question.test.ts) | — |
+| M | [server/modules/providers/tests/codex-sessions.test.ts](../../server/modules/providers/tests/codex-sessions.test.ts) | — |
+| M | [server/modules/providers/tests/provider-models.service.test.ts](../../server/modules/providers/tests/provider-models.service.test.ts) | — |
+| M | [server/modules/providers/tests/sessions.service.test.ts](../../server/modules/providers/tests/sessions.service.test.ts) | — |
+| M | [server/shared/interfaces.ts](../../server/shared/interfaces.ts) | — |
+| M | [server/shared/message-unification.ts](../../server/shared/message-unification.ts) | — |
+| M | [server/shared/tests/message-unification.test.ts](../../server/shared/tests/message-unification.test.ts) | — |
+| A | [server/shared/tests/newline-delimited-lines.test.ts](../../server/shared/tests/newline-delimited-lines.test.ts) | — |
+| M | [server/shared/utils.ts](../../server/shared/utils.ts) | — |
+| M | [src/modules/chat/ChatInterface.tsx](../../src/modules/chat/ChatInterface.tsx) | — |
+| M | [src/modules/chat/composer/PermissionRequestsBanner.tsx](../../src/modules/chat/composer/PermissionRequestsBanner.tsx) | — |
+| M | [src/modules/chat/hooks/useChatComposerState.ts](../../src/modules/chat/hooks/useChatComposerState.ts) | — |
+| M | [src/modules/chat/hooks/useChatProviderState.ts](../../src/modules/chat/hooks/useChatProviderState.ts) | — |
+| M | [src/modules/chat/hooks/useChatSessionState.ts](../../src/modules/chat/hooks/useChatSessionState.ts) | — |
+| M | [src/modules/chat/tests/backgroundTasksStrip.test.tsx](../../src/modules/chat/tests/backgroundTasksStrip.test.tsx) | — |
+| M | [src/modules/chat/tests/composerProjectSelection.test.ts](../../src/modules/chat/tests/composerProjectSelection.test.ts) | — |
+| A | [src/modules/chat/tests/forkFromMessageFailure.test.tsx](../../src/modules/chat/tests/forkFromMessageFailure.test.tsx) | — |
+| M | [src/modules/chat/tests/latexDelimiters.test.tsx](../../src/modules/chat/tests/latexDelimiters.test.tsx) | — |
+| A | [src/modules/chat/tests/permissionDenyReason.test.tsx](../../src/modules/chat/tests/permissionDenyReason.test.tsx) | — |
+| M | [src/modules/chat/tests/transcriptScrollOwnership.test.tsx](../../src/modules/chat/tests/transcriptScrollOwnership.test.tsx) | — |
+| M | [src/modules/chat/transcript/BackgroundTasksStrip.tsx](../../src/modules/chat/transcript/BackgroundTasksStrip.tsx) | — |
+| M | [src/modules/chat/transcript/Markdown.tsx](../../src/modules/chat/transcript/Markdown.tsx) | — |
+| M | [src/modules/chat/utils/streamingMarkdown.ts](../../src/modules/chat/utils/streamingMarkdown.ts) | — |
+| M | [src/modules/code-editor/markdown/MarkdownPreview.tsx](../../src/modules/code-editor/markdown/MarkdownPreview.tsx) | — |
+| A | [src/modules/code-editor/tests/markdownPreviewMath.test.tsx](../../src/modules/code-editor/tests/markdownPreviewMath.test.tsx) | — |
+| M | [src/modules/i18n/locales/cs/common.json](../../src/modules/i18n/locales/cs/common.json) | — |
+| M | [src/modules/i18n/locales/en/chat.json](../../src/modules/i18n/locales/en/chat.json) | — |
+| M | [src/modules/i18n/locales/en/common.json](../../src/modules/i18n/locales/en/common.json) | — |
+| M | [src/modules/i18n/locales/en/settings.json](../../src/modules/i18n/locales/en/settings.json) | — |
+| M | [src/modules/i18n/locales/en/sidebar.json](../../src/modules/i18n/locales/en/sidebar.json) | — |
+| M | [src/modules/i18n/locales/es/common.json](../../src/modules/i18n/locales/es/common.json) | — |
+| M | [src/modules/i18n/locales/he/common.json](../../src/modules/i18n/locales/he/common.json) | — |
+| M | [src/modules/i18n/locales/ja/chat.json](../../src/modules/i18n/locales/ja/chat.json) | — |
+| M | [src/modules/i18n/locales/ja/common.json](../../src/modules/i18n/locales/ja/common.json) | — |
+| M | [src/modules/i18n/locales/ja/settings.json](../../src/modules/i18n/locales/ja/settings.json) | — |
+| M | [src/modules/i18n/locales/ja/sidebar.json](../../src/modules/i18n/locales/ja/sidebar.json) | — |
+| M | [src/modules/i18n/locales/ko/chat.json](../../src/modules/i18n/locales/ko/chat.json) | — |
+| M | [src/modules/i18n/locales/ko/common.json](../../src/modules/i18n/locales/ko/common.json) | — |
+| M | [src/modules/i18n/locales/ko/settings.json](../../src/modules/i18n/locales/ko/settings.json) | — |
+| M | [src/modules/i18n/locales/ko/sidebar.json](../../src/modules/i18n/locales/ko/sidebar.json) | — |
+| M | [src/modules/i18n/locales/pt-BR/common.json](../../src/modules/i18n/locales/pt-BR/common.json) | — |
+| M | [src/modules/i18n/locales/tr/common.json](../../src/modules/i18n/locales/tr/common.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/chat.json](../../src/modules/i18n/locales/zh-CN/chat.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/common.json](../../src/modules/i18n/locales/zh-CN/common.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/settings.json](../../src/modules/i18n/locales/zh-CN/settings.json) | — |
+| M | [src/modules/i18n/locales/zh-CN/sidebar.json](../../src/modules/i18n/locales/zh-CN/sidebar.json) | — |
+| M | [src/modules/shell/TerminalShortcutsPanel.tsx](../../src/modules/shell/TerminalShortcutsPanel.tsx) | — |
+| M | [src/modules/shell/hooks/useShellTerminal.ts](../../src/modules/shell/hooks/useShellTerminal.ts) | — |
+| A | [src/modules/shell/tests/shellPaste.test.tsx](../../src/modules/shell/tests/shellPaste.test.tsx) | — |
+| M | [src/modules/sidebar/Sidebar.tsx](../../src/modules/sidebar/Sidebar.tsx) | — |
+| M | [src/modules/sidebar/SidebarContent.tsx](../../src/modules/sidebar/SidebarContent.tsx) | — |
+| A | [src/modules/sidebar/SidebarNewConversation.tsx](../../src/modules/sidebar/SidebarNewConversation.tsx) | — |
+| M | [src/modules/sidebar/hooks/useSidebarController.ts](../../src/modules/sidebar/hooks/useSidebarController.ts) | — |
+| M | [src/modules/sidebar/tests/archiveProjectDisclosure.test.tsx](../../src/modules/sidebar/tests/archiveProjectDisclosure.test.tsx) | — |
+| A | [src/modules/sidebar/tests/conversationsNewSession.test.tsx](../../src/modules/sidebar/tests/conversationsNewSession.test.tsx) | — |
+| M | [src/modules/sidebar/tests/sessionPins.test.tsx](../../src/modules/sidebar/tests/sessionPins.test.tsx) | — |
+| M | [src/shared/constants.ts](../../src/shared/constants.ts) | — |
+| R067 | [src/shared/latexDelimiters.ts](../../src/shared/latexDelimiters.ts) | `src/modules/chat/utils/latexDelimiters.ts` |
+| M | [src/shared/ui/ActionMenu.tsx](../../src/shared/ui/ActionMenu.tsx) | — |
 
 ## NAS 主线提交
 
@@ -4502,6 +4588,15 @@
   - `tsconfig.json`
   - `vite.config.js`
   - `vitest.setup.ts`
+
+### d09bae83 · 2026-12-22 · docs: record verified v1.37.14 upstream baseline
+
+- 完整提交：`d09bae832c51a82864399fccc37196e2b4f55344`
+- 相对第一父提交涉及文件：
+
+  - `docs/nas/commit-log.md`
+  - `docs/nas/file-index.md`
+  - `docs/nas/upstream-base.txt`
 
 ## 从 PR / 其他分支合入的提交
 

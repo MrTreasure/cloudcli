@@ -4,6 +4,8 @@
 
 ## 当前状态
 
+- 2026-12-28：官方 v1.37.15 / `e92cf7bf9a5c9ea2f6d2a3ed6605be857eacc630` 在 `upgrade/cloudcli-v1.37.15` 整合。保留 Codex 历史缺段降级、快照读法、模型目录和客户端审批边界，接入官方聊天与会话修复。
+
 - 2026-12-22：在 `upgrade/cloudcli-v1.37.14` 合并官方 v1.37.14 / `10e5e4cd084a179674afb37062d10df43c4a4176`。按老大确认，官方的会话流隔离及历史滚动修复与 C137 的 Codex 缺失历史降级一起进入升级。保持 NAS API 直连、默认目录、Codex Fast 和 TypeScript 7。正式 NAS 发布与重启另行指示。
 
 - 2026-12-11：官方 v1.37.13 / `5223ff3b33912658a9a379082f6acdcdef07b33e` 在 `upgrade/cloudcli-v1.37.13` 合并。接入引用回复、Bedrock 和会话修复，同时保留 CPA、Fast、草稿、排队、本机目录、TypeScript 7 和分离部署。NAS 发布与重启另行指示。
